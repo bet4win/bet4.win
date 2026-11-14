@@ -52,16 +52,24 @@ export const roadmap = [
   },
   {
     id: "sunset-peak",
-    // WORKING TITLE — confirm the name before this rail goes live.
     title: "Sunset Peak",
-    // Unconfirmed: the mechanic isn't locked yet. Climbing originals in development run on
-    // the crash ladder, so it sits there until the spec says otherwise.
-    category: "Crash",
+    // A step game, catalogued beside Chicken and Dragon.
+    category: "Minefield",
     ships: "2026-11",
-    // The brief as given (2026-10-15): a climb up a steep mountain for the sunset view. Kept to
-    // what that brief commits to — ledge-by-ledge risk — and nothing more specific.
+    delivered: true,
+    // Condensed from the game's own rules copy (sunset-peak/public/locales/en/game.json).
     teaser:
-      "Climb a steep mountain face for the sunset at the top. Every ledge gained raises the multiplier; one slip ends the climb.",
+      "An ibex climbs to the summit one leap at a time. Every ledge it lands on raises the multiplier; the one that crumbles ends the climb.",
+  },
+  {
+    id: "scratch-files",
+    title: "Scratch Files",
+    category: "Instant",
+    // November, alongside Sunset Peak: set by the product owner, 2026-11-14.
+    ships: "2026-11",
+    // Condensed from the game's own rules copy (scratch/public/locales/en/game.json).
+    teaser:
+      "An alien-conspiracy scratch card. Scratch the foil off nine cells; three of the same symbol win its multiplier, up to 5,000×.",
   },
 ];
 

@@ -81,6 +81,9 @@ import punchChristmasScene from "@/public/assets/img/art/punch/christmas/scene.w
 import rouletteArt from "@/public/assets/img/art/roulette/art.webp";
 import rouletteWordmark from "@/public/assets/img/art/roulette/wordmark.webp";
 import rouletteScene from "@/public/assets/img/art/roulette/scene.webp";
+import scratchFilesArt from "@/public/assets/img/art/scratch-files/art.webp";
+import scratchFilesWordmark from "@/public/assets/img/art/scratch-files/wordmark.webp";
+import scratchFilesScene from "@/public/assets/img/art/scratch-files/scene.webp";
 import sunsetPeakArt from "@/public/assets/img/art/sunset-peak/art.webp";
 import sunsetPeakWordmark from "@/public/assets/img/art/sunset-peak/wordmark.webp";
 import sunsetPeakScene from "@/public/assets/img/art/sunset-peak/scene.webp";
@@ -141,6 +144,7 @@ export const gameArt = {
     },
   },
   "roulette": { art: rouletteArt, wordmark: rouletteWordmark, scene: rouletteScene, letter: 0.77 },
+  "scratch-files": { art: scratchFilesArt, wordmark: scratchFilesWordmark, scene: scratchFilesScene, letter: 0.909 },
   "sunset-peak": { art: sunsetPeakArt, wordmark: sunsetPeakWordmark, scene: sunsetPeakScene, letter: 0.894 },
   "video-poker": { art: videoPokerArt, wordmark: videoPokerWordmark, scene: videoPokerScene, letter: 0.964 },
   "wheel": { art: wheelArt, wordmark: wheelWordmark, scene: wheelScene, letter: 0.983 },

@@ -30,6 +30,7 @@ export const newsArt = {
   "slotpesa-launch": "slotpesa-launch.dce682ec.jpg",
   "spincity-mozambique-launch": "spincity-mozambique-launch.b3d33157.jpg",
   "spincity-namibia-launch": "spincity-namibia-launch.b3d33157.jpg",
+  "sunset-peak-release": "sunset-peak-release.75ace2e0.jpg",
   "upgaming-integration": "upgaming-integration.97a45c65.jpg",
   "video-poker-release": "video-poker-release.c3520f10.jpg",
   "wheel-release": "wheel-release.d47bb428.jpg",

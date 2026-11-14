@@ -54,6 +54,8 @@ const SLUGS = {
   "keno-party": "multiplayer-keno",
   "diamond-mine": "diamond-mine",
   "sunset-peak": "sunset-peak",
+  // Roadmap: announced, not yet live. The marketing folder keeps the app slug.
+  "scratch-files": "scratch",
 };
 
 const HERO = new Set(["chicken", "dragon", "roulette", "american-roulette"]);

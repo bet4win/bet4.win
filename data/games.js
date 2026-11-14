@@ -27,6 +27,7 @@ import blackjack from "@/public/assets/img/icons/thumbnails3/blackjack.jpg";
 import baccarat from "@/public/assets/img/icons/thumbnails3/baccarat.jpg";
 import kenoParty from "@/public/assets/img/icons/thumbnails3/keno-party.jpg";
 import diamondMine from "@/public/assets/img/icons/thumbnails3/diamond-mine.jpg";
+import sunsetPeak from "@/public/assets/img/icons/thumbnails3/sunset-peak.jpg";
 // Wide key art per game: `<slug>.jpg` (680x440) for the homepage spotlight,
 // `<slug>-wide.jpg` (1400x430) for the banner on /games/<slug>.
 import crashBanner from "@/public/assets/img/banners/crash.jpg";
@@ -69,6 +70,8 @@ import kenoPartyBanner from "@/public/assets/img/banners/keno-party.jpg";
 import kenoPartyWide from "@/public/assets/img/banners/keno-party-wide.jpg";
 import diamondMineBanner from "@/public/assets/img/banners/diamond-mine.jpg";
 import diamondMineWide from "@/public/assets/img/banners/diamond-mine-wide.jpg";
+import sunsetPeakBanner from "@/public/assets/img/banners/sunset-peak.jpg";
+import sunsetPeakWide from "@/public/assets/img/banners/sunset-peak-wide.jpg";
 // Each game ships a pre-blurred 16:9 scene from its own marketing pack
 // (marketing/<game>/backgrounds/<game>_bg-main-blur.png). It is the room the
 // game is actually played in, out of focus — which is what the homepage
@@ -95,6 +98,7 @@ import limboBackdrop from "@/public/assets/img/backdrops/limbo.jpg";
 import chickenBackdrop from "@/public/assets/img/backdrops/chicken.jpg";
 import kenoPartyBackdrop from "@/public/assets/img/backdrops/keno-party.jpg";
 import diamondMineBackdrop from "@/public/assets/img/backdrops/diamond-mine.jpg";
+import sunsetPeakBackdrop from "@/public/assets/img/backdrops/sunset-peak.jpg";
 
 // A demo opens the game client straight from the CDN. With token=DEMO on a
 // deployed host the client is its own backend (../ui/lib/demo-backend): no
@@ -228,6 +232,33 @@ export const games = [
     status: "active",
     url: demo("crash"),
     rgsGameId: "a444355ce84b419ea48869d9c15734ab",
+  },
+  {
+    id: "25",
+    // A step game like Chicken and Dragon: one leap per rung, each a call on a
+    // ledge that holds or gives way.
+    category: "Minefield",
+    title: "Sunset Peak",
+    // Two words, so the title can't produce the URL segment on its own.
+    slug: "sunset-peak",
+    banner: sunsetPeakBanner,
+    bannerWide: sunsetPeakWide,
+    backdrop: sunsetPeakBackdrop,
+    // Not in the Bet4win catalogue (2026-10-15). Confirmed against the backend,
+    // 2026-11-14: rgs-originals-cross2 ships one payout version, 98
+    // (src/cross2/payouts/payouts-98.ts, rtp 0.98).
+    rtp: "98%",
+    // Player-chosen, a ledge at a time: a solid ledge pays least and holds most
+    // often, a crumbling one pays most and gives way most often.
+    volatility: "Low–High",
+    // The engine's maxWin (payouts-98.ts): a reachable, exact cap — the dearest
+    // path to the summit, sixteen leaps (up x7, forward, down x7, forward), at
+    // RTP 98. Operators can enforce a lower per-bet cap (maxExposure).
+    maxMultiplier: 5189702.47,
+    image: sunsetPeak,
+    status: "active",
+    url: demo("sunset-peak"),
+    rgsGameId: "77257f40794a492bb19f339eba2c3e74",
   },
   {
     id: "23",

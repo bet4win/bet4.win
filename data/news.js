@@ -1417,4 +1417,54 @@ export const posts = [
       },
     ],
   },
+  {
+    slug: "sunset-peak-release",
+    kicker: "Release",
+    date: "2026-11-14",
+    title: "Sunset Peak is live: one leap at a time, to the summit",
+    dek: "A climbing original. A young ibex leaps from ledge to ledge up a mountain of rock pillars; every ledge that holds raises the multiplier, and the one that crumbles ends the climb.",
+    image: {
+      kind: "release",
+      art: "sunset-peak",
+      alt: "Sunset Peak: a young alpine ibex with sweeping curled horns before a setting sun",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Sunset Peak is live on the Bet4.win RGS and available to every operator on the integration.",
+      },
+      {
+        type: "p",
+        text: "The player places a bet and a young ibex stands at the foot of the mountain. Above it are up to three ledges — up to the left, straight up, up to the right — each showing what the bet would be worth if the ibex lands there. A ledge that holds raises the multiplier to its figure and the next three appear; a ledge that crumbles ends the round and the stake is lost.",
+      },
+      {
+        type: "p",
+        text: "The ledges are not alike. A solid one pays the least and holds most often; a crumbling one pays the most and gives way most often. Each is priced so the more it pays, the less often it holds, so the bold leap is neither better nor worse value than the safe one — only less predictable.",
+      },
+      {
+        type: "pull",
+        text: "Every ledge is priced to its odds. The only thing the player chooses is how predictable the climb is.",
+      },
+      {
+        type: "p",
+        text: "Which way the ibex leaps also decides where it climbs: drifting away from the middle of the mountain narrows the routes ahead, and the mountain shows that before the player commits. The climb can be banked after any successful leap, and ends on its own at the summit, sixteen rungs up.",
+      },
+      { type: "h2", text: "The figures" },
+      {
+        type: "ul",
+        items: [
+          "RTP 98%.",
+          "Volatility from low to high, chosen a leap at a time by which ledge the player takes.",
+          "Up to 5,189,702× on a round: the dearest route to the summit, every leap holding. Operators can enforce a lower per-bet cap.",
+          "Sixteen rungs from the foot of the mountain to the summit.",
+          "Per-round provable fairness: every draw the climb can use is fixed from the seeds when the bet is placed, each leap only reads the next one, and the seeds are published once the round closes.",
+        ],
+      },
+      { type: "h2", text: "Availability" },
+      {
+        type: "p",
+        text: "Sunset Peak ships on the same connection as the rest of the catalogue, in full white-label branding, and is demo-playable before it goes anywhere near a live lobby. Territory availability is set at the operator level, against their own licences.",
+      },
+    ],
+  },
 ];

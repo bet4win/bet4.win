@@ -44,6 +44,7 @@ const SLUGS = {
   // Marketed as Keno Party; the marketing folder keeps the repo slug.
   "keno-party": "multiplayer-keno",
   "diamond-mine": "diamond-mine",
+  "sunset-peak": "sunset-peak",
 };
 
 mkdirSync(OUT, { recursive: true });
