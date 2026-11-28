@@ -28,6 +28,7 @@ import baccarat from "@/public/assets/img/icons/thumbnails3/baccarat.jpg";
 import kenoParty from "@/public/assets/img/icons/thumbnails3/keno-party.jpg";
 import diamondMine from "@/public/assets/img/icons/thumbnails3/diamond-mine.jpg";
 import sunsetPeak from "@/public/assets/img/icons/thumbnails3/sunset-peak.jpg";
+import scratchFiles from "@/public/assets/img/icons/thumbnails3/scratch-files.jpg";
 // Wide key art per game: `<slug>.jpg` (680x440) for the homepage spotlight,
 // `<slug>-wide.jpg` (1400x430) for the banner on /games/<slug>.
 import crashBanner from "@/public/assets/img/banners/crash.jpg";
@@ -72,6 +73,8 @@ import diamondMineBanner from "@/public/assets/img/banners/diamond-mine.jpg";
 import diamondMineWide from "@/public/assets/img/banners/diamond-mine-wide.jpg";
 import sunsetPeakBanner from "@/public/assets/img/banners/sunset-peak.jpg";
 import sunsetPeakWide from "@/public/assets/img/banners/sunset-peak-wide.jpg";
+import scratchFilesBanner from "@/public/assets/img/banners/scratch-files.jpg";
+import scratchFilesWide from "@/public/assets/img/banners/scratch-files-wide.jpg";
 // Each game ships a pre-blurred 16:9 scene from its own marketing pack
 // (marketing/<game>/backgrounds/<game>_bg-main-blur.png). It is the room the
 // game is actually played in, out of focus — which is what the homepage
@@ -99,6 +102,7 @@ import chickenBackdrop from "@/public/assets/img/backdrops/chicken.jpg";
 import kenoPartyBackdrop from "@/public/assets/img/backdrops/keno-party.jpg";
 import diamondMineBackdrop from "@/public/assets/img/backdrops/diamond-mine.jpg";
 import sunsetPeakBackdrop from "@/public/assets/img/backdrops/sunset-peak.jpg";
+import scratchFilesBackdrop from "@/public/assets/img/backdrops/scratch-files.jpg";
 
 // A demo opens the game client straight from the CDN. With token=DEMO on a
 // deployed host the client is its own backend (../ui/lib/demo-backend): no
@@ -232,6 +236,34 @@ export const games = [
     status: "active",
     url: demo("crash"),
     rgsGameId: "a444355ce84b419ea48869d9c15734ab",
+  },
+  {
+    id: "26",
+    // A scratch card: one call deals the whole card, scratching only reveals it.
+    category: "Instant",
+    title: "Scratch Files",
+    // Two words, so the title can't produce the URL segment on its own. The app
+    // and the marketing folder are `scratch`.
+    slug: "scratch-files",
+    banner: scratchFilesBanner,
+    bannerWide: scratchFilesWide,
+    backdrop: scratchFilesBackdrop,
+    // From the backend, 2026-11-29: rgs-originals-scratch ships payout versions
+    // 92, 94, 95, 96, 97, 98 and 99, one RTP for every card
+    // (apps/engines/scratch/src/scratch/payouts/).
+    rtp: "92–99%",
+    // Player-chosen by card: Starter (top prize 250x), Classic (1,000x) and
+    // High Roller (5,000x).
+    volatility: "Low–High",
+    // The High Roller card's top prize (the engine README and the game's rules
+    // copy). Operators can enforce a lower per-bet cap.
+    maxMultiplier: 5000,
+    image: scratchFiles,
+    status: "active",
+    url: demo("scratch"),
+    // No rgsGameId yet: the game's operator `games` row does not exist, so its
+    // spec and the demo backend carry a placeholder id. Add it once the row is
+    // created; until then the fairness page leaves Scratch Files out.
   },
   {
     id: "25",

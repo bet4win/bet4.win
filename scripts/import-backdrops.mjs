@@ -45,6 +45,8 @@ const SLUGS = {
   "keno-party": "multiplayer-keno",
   "diamond-mine": "diamond-mine",
   "sunset-peak": "sunset-peak",
+  // Marketed as Scratch Files; the marketing folder keeps the app slug.
+  "scratch-files": "scratch",
 };
 
 mkdirSync(OUT, { recursive: true });

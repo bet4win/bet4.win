@@ -1418,6 +1418,52 @@ export const posts = [
     ],
   },
   {
+    slug: "scratch-files-release",
+    kicker: "Release",
+    // Delivered on 2026-11-29 (the product owner); the date is that day.
+    date: "2026-11-29",
+    title: "Scratch Files is live: three cards, one reveal",
+    dek: "An alien-conspiracy scratch card with three cards to pick from. One deal decides the card, and three of a symbol pay its multiplier, up to 5,000×.",
+    image: {
+      kind: "release",
+      art: "scratch-files",
+      alt: "Scratch Files: a flying saucer beaming up a golden scratch card with two panels scratched to green light",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Scratch Files is live on the Bet4.win RGS and available to every operator on the integration.",
+      },
+      {
+        type: "p",
+        text: "The player picks a card and a stake and presses Bet. Nine foil cells cover the card; the player scratches them off by dragging across it, tapping a cell, or revealing them all at once. Three of the same symbol anywhere on the card win that symbol's multiplier times the stake, and three 1× symbols return it. A card never shows more than one win.",
+      },
+      {
+        type: "p",
+        text: "There are three cards, and the choice is the volatility. Starter tops out at 250×, Classic at 1,000×, and High Roller at 5,000×, each with its own ladder of prizes beneath the top one.",
+      },
+      {
+        type: "pull",
+        text: "The result is decided when the card is dealt. Scratching only reveals it.",
+      },
+      { type: "h2", text: "The figures" },
+      {
+        type: "ul",
+        items: [
+          "RTP from 92% to 99%, one figure for every card, set by the operator's configuration.",
+          "Volatility from low to high, chosen by the card: Starter, Classic or High Roller.",
+          "Up to 5,000× on a round, the High Roller card's top prize. Operators can enforce a lower per-bet cap.",
+          "Per-round provable fairness: every card is drawn from the round's seeds, so any round can be replayed and verified.",
+        ],
+      },
+      { type: "h2", text: "Availability" },
+      {
+        type: "p",
+        text: "Scratch Files ships on the same connection as the rest of the catalogue, in full white-label branding, and is demo-playable before it goes anywhere near a live lobby. Territory availability is set at the operator level, against their own licences.",
+      },
+    ],
+  },
+  {
     slug: "sunset-peak-release",
     kicker: "Release",
     date: "2026-11-14",

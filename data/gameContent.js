@@ -89,6 +89,21 @@ export const gameContent = {
       "Winnings are rounded down to the smallest currency unit (e.g., one cent).",
     ],
   },
+  "scratch-files": {
+    source: "scratch/public/locales/en/game.json",
+    // The description's list of cards is lifted one card per paragraph; the
+    // {{maxWin}} paragraph is dropped (per operator at runtime).
+    paragraphs: [
+      "Pick a card and a stake, then press Bet. Scratch the foil off all 9 cells — drag across the card, tap a cell, or press Reveal all.",
+      "3 of the same symbol anywhere on the card win that symbol's multiplier times your stake. A card never shows more than one win. 3 1x symbols return your stake.",
+      "Starter: 250x, 50x, 10x, 5x, 3x, 2x, 1x (top prize 250x).",
+      "Classic: 1000x, 200x, 50x, 20x, 10x, 5x, 3x, 2x, 1x (top prize 1,000x).",
+      "High Roller: 5000x, 1000x, 200x, 50x, 20x, 10x, 5x, 3x, 2x, 1x (top prize 5,000x).",
+      "The result is decided when the card is dealt; scratching only reveals it.",
+      "Winnings are rounded down to the smallest currency unit (e.g., one cent).",
+      "The multiplier shown is floored to two decimal places; the win is calculated from the exact multiplier.",
+    ],
+  },
   "sunset-peak": {
     source: "sunset-peak/public/locales/en/game.json",
     paragraphs: [

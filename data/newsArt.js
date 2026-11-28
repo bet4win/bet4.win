@@ -27,6 +27,7 @@ export const newsArt = {
   "punch-release": "punch-release.21af99e1.jpg",
   "revolver-gaming-integration": "revolver-gaming-integration.b529958a.jpg",
   "roulette-release": "roulette-release.4d42b807.jpg",
+  "scratch-files-release": "scratch-files-release.86b80cce.jpg",
   "slotpesa-launch": "slotpesa-launch.dce682ec.jpg",
   "spincity-mozambique-launch": "spincity-mozambique-launch.b3d33157.jpg",
   "spincity-namibia-launch": "spincity-namibia-launch.b3d33157.jpg",

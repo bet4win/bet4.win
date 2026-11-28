@@ -67,9 +67,24 @@ export const roadmap = [
     category: "Instant",
     // November, alongside Sunset Peak: set by the product owner, 2026-11-14.
     ships: "2026-11",
+    // Delivered: the product owner, 2026-11-29.
+    delivered: true,
     // Condensed from the game's own rules copy (scratch/public/locales/en/game.json).
     teaser:
       "An alien-conspiracy scratch card. Scratch the foil off nine cells; three of the same symbol win its multiplier, up to 5,000×.",
+  },
+  {
+    id: "naga-queen",
+    // The repo slug is `coils-of-the-naga`; the game is marketed as Naga Queen.
+    title: "Naga Queen",
+    // The first reel slot in the catalogue: 5 reels, 3 rows, 25 fixed lines.
+    category: "Slots",
+    // UNCONFIRMED: the next month on the one-a-month cadence. The product owner
+    // named it the next title on 2026-11-29; the month wants their sign-off.
+    ships: "2026-12",
+    // Condensed from the game's own rules copy (coils-of-the-naga/public/locales/en/game.json).
+    teaser:
+      "A serpent-queen reel slot: 5 reels, 25 lines. Three Eggs hatch free spins, and every free spin she climbs her ladder, from ×1 to ×300.",
   },
 ];
 

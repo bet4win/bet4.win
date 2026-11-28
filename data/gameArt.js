@@ -63,6 +63,9 @@ import limboScene from "@/public/assets/img/art/limbo/scene.webp";
 import minesArt from "@/public/assets/img/art/mines/art.webp";
 import minesWordmark from "@/public/assets/img/art/mines/wordmark.webp";
 import minesScene from "@/public/assets/img/art/mines/scene.webp";
+import nagaQueenArt from "@/public/assets/img/art/naga-queen/art.webp";
+import nagaQueenWordmark from "@/public/assets/img/art/naga-queen/wordmark.webp";
+import nagaQueenScene from "@/public/assets/img/art/naga-queen/scene.webp";
 import plinkoArt from "@/public/assets/img/art/plinko/art.webp";
 import plinkoWordmark from "@/public/assets/img/art/plinko/wordmark.webp";
 import plinkoScene from "@/public/assets/img/art/plinko/scene.webp";
@@ -130,6 +133,7 @@ export const gameArt = {
   },
   "limbo": { art: limboArt, wordmark: limboWordmark, scene: limboScene, letter: 0.77 },
   "mines": { art: minesArt, wordmark: minesWordmark, scene: minesScene, letter: 0.941 },
+  "naga-queen": { art: nagaQueenArt, wordmark: nagaQueenWordmark, scene: nagaQueenScene, letter: 0.913 },
   "plinko": {
     ...{ art: plinkoArt, wordmark: plinkoWordmark, scene: plinkoScene, letter: 0.984 },
     seasons: {
