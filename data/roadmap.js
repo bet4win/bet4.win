@@ -40,15 +40,15 @@ export const roadmap = [
       "An ibex climbs to the summit one leap at a time. Every ledge it lands on raises the multiplier; the one that crumbles ends the climb.",
   },
   {
-    id: "sunset-riders",
-    title: "Sunset Riders",
+    id: "neon-coast",
+    title: "Neon Coast",
     category: "Crash",
     ships: "2026-11",
     // Delivered: launched as a November game by the product owner, 2026-11-30.
     delivered: true,
-    // Condensed from the game's own rules copy (sunset-riders/public/locales/en/game.json).
+    // Condensed from the game's own rules copy (neon-coast/public/locales/en/game.json).
     teaser:
-      "Multiplayer crash on a desert highway. The multiplier climbs with the biker's speed — cash out before he rides off into the sunset.",
+      "Multiplayer crash on a Miami beachfront at midnight. The multiplier climbs with the supercar's speed — cash out before it pulls away down the coast.",
   },
   {
     id: "scratch-files",
@@ -63,15 +63,15 @@ export const roadmap = [
       "An alien-conspiracy scratch card. Scratch the foil off nine cells; three of the same symbol win its multiplier, up to 5,000×.",
   },
   {
-    id: "neon-coast",
-    title: "Neon Coast",
+    id: "sunset-riders",
+    title: "Sunset Riders",
     category: "Crash",
     ships: "2026-11",
     // Delivered: launched as a November game by the product owner, 2026-11-30.
     delivered: true,
-    // Condensed from the game's own rules copy (neon-coast/public/locales/en/game.json).
+    // Condensed from the game's own rules copy (sunset-riders/public/locales/en/game.json).
     teaser:
-      "Multiplayer crash on a Miami beachfront at midnight. The multiplier climbs with the supercar's speed — cash out before it pulls away down the coast.",
+      "Multiplayer crash on a desert highway. The multiplier climbs with the biker's speed — cash out before he rides off into the sunset.",
   },
   {
     id: "naga-queen",

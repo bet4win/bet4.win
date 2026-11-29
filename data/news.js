@@ -1517,7 +1517,7 @@ export const posts = [
   {
     slug: "sunset-riders-release",
     kicker: "Release",
-    date: "2026-11-16",
+    date: "2026-11-30",
     title: "Sunset Riders is live: cash out before he rides off",
     dek: "Multiplayer crash on a desert highway. The multiplier climbs with the biker's speed, and the round ends when the camera stops following him into the sunset.",
     image: {
@@ -1566,7 +1566,7 @@ export const posts = [
   {
     slug: "neon-coast-release",
     kicker: "Release",
-    date: "2026-11-30",
+    date: "2026-11-16",
     title: "Neon Coast is live: midnight on the coast road",
     dek: "Multiplayer crash in a red supercar on a Miami beachfront at midnight. The multiplier climbs with its speed — until the car pulls away down the coast without you.",
     image: {

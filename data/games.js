@@ -155,25 +155,25 @@ const demo = (client, season) =>
 // homepage spotlight is the `featured` block, wherever it sits.)
 export const games = [
   {
-    id: "28",
-    // Multiplayer crash on a Miami coast road, on its own RGS game (the crash engine).
+    id: "27",
+    // Multiplayer crash on a desert highway, on its own RGS game (the crash engine).
     category: "Crash",
-    title: "Neon Coast",
+    title: "Sunset Riders",
     // Two words, so the title can't produce the URL segment on its own.
-    slug: "neon-coast",
-    banner: neonCoastBanner,
-    bannerWide: neonCoastWide,
-    backdrop: neonCoastBackdrop,
+    slug: "sunset-riders",
+    banner: sunsetRidersBanner,
+    bannerWide: sunsetRidersWide,
+    backdrop: sunsetRidersBackdrop,
     // Not in the Bet4win catalogue yet: it runs Crash's engine, so it carries
     // Crash's figures.
     rtp: "96%",
     volatility: "High",
     // Set server-side by CRASH_MAX_MULTIPLIER, as for Crash.
     maxMultiplier: 10000,
-    image: neonCoast,
+    image: sunsetRiders,
     status: "active",
-    url: demo("neon-coast"),
-    rgsGameId: "ea620eb8ff23445da8c861aaa28d4bec",
+    url: demo("sunset-riders"),
+    rgsGameId: "de9cfddf713448398d83aa9dd756d05e",
   },
   {
     id: "26",
@@ -204,25 +204,25 @@ export const games = [
     rgsGameId: "3fb8c9e7d29444c2b7c7d67ec391bc9b",
   },
   {
-    id: "27",
-    // Multiplayer crash on a desert highway, on its own RGS game (the crash engine).
+    id: "28",
+    // Multiplayer crash on a Miami coast road, on its own RGS game (the crash engine).
     category: "Crash",
-    title: "Sunset Riders",
+    title: "Neon Coast",
     // Two words, so the title can't produce the URL segment on its own.
-    slug: "sunset-riders",
-    banner: sunsetRidersBanner,
-    bannerWide: sunsetRidersWide,
-    backdrop: sunsetRidersBackdrop,
+    slug: "neon-coast",
+    banner: neonCoastBanner,
+    bannerWide: neonCoastWide,
+    backdrop: neonCoastBackdrop,
     // Not in the Bet4win catalogue yet: it runs Crash's engine, so it carries
     // Crash's figures.
     rtp: "96%",
     volatility: "High",
     // Set server-side by CRASH_MAX_MULTIPLIER, as for Crash.
     maxMultiplier: 10000,
-    image: sunsetRiders,
+    image: neonCoast,
     status: "active",
-    url: demo("sunset-riders"),
-    rgsGameId: "de9cfddf713448398d83aa9dd756d05e",
+    url: demo("neon-coast"),
+    rgsGameId: "ea620eb8ff23445da8c861aaa28d4bec",
   },
   {
     id: "25",
