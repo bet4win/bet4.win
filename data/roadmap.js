@@ -11,7 +11,7 @@
 // it. A roadmap that only ever shows unkept promises is a wish list — the nodes an operator can
 // check against the catalogue above are the whole reason to believe the rest of it. Delivered
 // titles rotate off once newer ones have proved the cadence (Chicken, September, did on
-// 2026-10-15).
+// 2026-10-15; Diamond Mine and Keno Party, October, on 2026-11-30).
 //
 // A delivered title is deliberately never the "next" one: `upcomingReleases` skips it when it
 // picks `nextId`, so the accent stays on what is actually still coming. Its live catalogue entry
@@ -28,27 +28,27 @@
 // it, and works out which title is next.
 export const roadmap = [
   {
-    id: "diamond-mine",
-    title: "Diamond Mine",
+    id: "sunset-riders",
+    title: "Sunset Riders",
     category: "Crash",
-    ships: "2026-10",
+    ships: "2026-11",
     delivered: true,
     // Mechanic, not flavour. An operator scanning the rail is asking "is this
     // another one of the same" — so each line has to say what the player is
-    // actually doing. Condensed from the game's own spec (apps/diamond-mine/
-    // game.spec.yaml in the games repo), not written from scratch.
+    // actually doing. Condensed from the game's own rules copy
+    // (apps/sunset-riders/public/locales/en/game.json in the games repo).
     teaser:
-      "First-person dwarven mining on the crash ladder. Swing until the pillar fails — or cash out before the roof does.",
+      "Multiplayer crash on a desert highway. The multiplier climbs with the biker's speed — cash out before he rides off into the sunset.",
   },
   {
-    id: "keno-party",
-    title: "Keno Party",
-    category: "Instant",
-    ships: "2026-10",
+    id: "neon-coast",
+    title: "Neon Coast",
+    category: "Crash",
+    ships: "2026-11",
     delivered: true,
-    // Condensed from the game's own rules copy (multiplayer-keno/public/locales/en/game.json).
+    // Condensed from the game's own rules copy (apps/neon-coast/public/locales/en/game.json).
     teaser:
-      "Keno on a shared draw. Every player at the table picks up to ten numbers, then one draw settles every ticket at once.",
+      "Multiplayer crash on a Miami beachfront at midnight. The multiplier climbs with the supercar's speed — cash out before it pulls away down the coast.",
   },
   {
     id: "sunset-peak",
@@ -57,7 +57,8 @@ export const roadmap = [
     // Unconfirmed: the mechanic isn't locked yet. Climbing originals in development run on
     // the crash ladder, so it sits there until the spec says otherwise.
     category: "Crash",
-    ships: "2026-11",
+    // Moved from Nov 2026, the month Sunset Riders and Neon Coast took.
+    ships: "2026-12",
     // The brief as given (2026-10-15): a climb up a steep mountain for the sunset view. Kept to
     // what that brief commits to — ledge-by-ledge risk — and nothing more specific.
     teaser:
