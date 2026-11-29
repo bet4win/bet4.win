@@ -51,14 +51,14 @@
 // fabrication. Add real ones with the partner's approval.
 //
 // !! THE RELEASE DATES ARE EDITORIAL, NOT BUILD DATES. Every mechanic, figure
-// and payout in the twenty release posts is taken from the game's own source
+// and payout in the twenty-two release posts is taken from the game's own source
 // (data/gameContent.js, which is the shipped locale copy, and the sourced
 // figures in data/games.js). The DATES are not. The real history is that six
 // titles predate 2026 entirely and seven more went out inside nine days in late
 // August and early September 2026 — both true, and both read as mistakes in a
 // newsroom that promises a new original a month. So the posts are placed across
 // 2026 in real release ORDER, roughly a fortnight apart. Four dates are the
-// genuine ones — Diamonds, Dragon, Crash and Punch. The other thirteen are set.
+// genuine ones — Diamonds, Dragon, Crash and Punch. The other eighteen are set.
 // Anyone reconciling this page against a build log will find they disagree; if
 // that matters more than the cadence does, the dates are the only thing to edit.
 export const posts = [
@@ -1118,6 +1118,105 @@ export const posts = [
       {
         type: "p",
         text: "Keno Party ships on the same connection as the rest of the catalogue, in full white-label branding, and is demo-playable before it goes anywhere near a live lobby. Territory availability is set at the operator level, against their own licences.",
+      },
+    ],
+  },
+
+  {
+    slug: "sunset-riders-release",
+    kicker: "Release",
+    date: "2026-11-16",
+    title: "Sunset Riders is live: cash out before he rides off",
+    dek: "Multiplayer crash on a desert highway. The multiplier climbs with the biker's speed, and the round ends when the camera stops following him into the sunset.",
+    image: {
+      kind: "release",
+      art: "sunset-riders",
+      alt: "Sunset Riders lobby tile: a long-haired biker on a chopper seen from directly behind, a skull patch on his leather vest and a red tail light, against an orange glow",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Sunset Riders is live on the Bet4.win RGS and available to every operator on the integration.",
+      },
+      {
+        type: "p",
+        text: "It is a multiplayer crash game. A biker rides a desert highway into the sunset, and the multiplier climbs with his speed. Bets go on before the ride starts; from then on, a player can cash out whenever they like and lock in whatever the multiplier reads.",
+      },
+      {
+        type: "p",
+        text: "The ride can end at any moment. There is no wipeout: the camera simply stops following, and the rider rolls on alone and vanishes into the horizon. Any bet still riding goes with him.",
+      },
+      {
+        type: "pull",
+        text: "The camera stops. The rider doesn't.",
+      },
+      {
+        type: "p",
+        text: "An automatic cash-out takes the decision in advance: set a target multiplier and the game cashes out the moment the ride reaches it.",
+      },
+      { type: "h2", text: "The figures" },
+      {
+        type: "ul",
+        items: [
+          "RTP 97%.",
+          "High volatility.",
+          "Up to 10,000× on a round, set server-side. Operators can enforce a lower per-bet cap.",
+          "Per-round provable fairness: the end of the ride is drawn and committed before the round opens, and the seed is published once it has closed.",
+        ],
+      },
+      { type: "h2", text: "Availability" },
+      {
+        type: "p",
+        text: "Sunset Riders ships on the same connection as the rest of the catalogue, in full white-label branding, and is demo-playable before it goes anywhere near a live lobby. Territory availability is set at the operator level, against their own licences.",
+      },
+    ],
+  },
+  {
+    slug: "neon-coast-release",
+    kicker: "Release",
+    date: "2026-11-30",
+    title: "Neon Coast is live: midnight on the coast road",
+    dek: "Multiplayer crash in a red supercar on a Miami beachfront at midnight. The multiplier climbs with its speed — until the car pulls away down the coast without you.",
+    image: {
+      kind: "release",
+      art: "neon-coast",
+      alt: "Neon Coast lobby tile: a red 1980s supercar seen from the rear three-quarter, its louvred tail lights glowing, on a hot-pink and violet glow",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Neon Coast is live on the Bet4.win RGS and available to every operator on the integration.",
+      },
+      {
+        type: "p",
+        text: "It is a multiplayer crash game. A red supercar cruises a Miami beachfront road at midnight, and the multiplier climbs with its speed. Bets go on before the ride starts; from then on, a player can cash out whenever they like and lock in whatever the multiplier reads.",
+      },
+      {
+        type: "p",
+        text: "The ride can end at any moment: the camera stops following, and the car pulls away alone, its tail lights shrinking down the coast road. Any bet still riding is lost.",
+      },
+      {
+        type: "pull",
+        text: "Ride it as long as you dare. The coast road doesn't wait.",
+      },
+      {
+        type: "p",
+        text: "An automatic cash-out takes the decision in advance: set a target multiplier and the game cashes out the moment the ride reaches it.",
+      },
+      { type: "h2", text: "The figures" },
+      {
+        type: "ul",
+        items: [
+          "RTP 97%.",
+          "High volatility.",
+          "Up to 10,000× on a round, set server-side. Operators can enforce a lower per-bet cap.",
+          "Per-round provable fairness: the end of the ride is drawn and committed before the round opens, and the seed is published once it has closed.",
+        ],
+      },
+      { type: "h2", text: "Availability" },
+      {
+        type: "p",
+        text: "Neon Coast ships on the same connection as the rest of the catalogue, in full white-label branding, and is demo-playable before it goes anywhere near a live lobby. Territory availability is set at the operator level, against their own licences.",
       },
     ],
   },
