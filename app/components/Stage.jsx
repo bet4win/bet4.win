@@ -53,14 +53,6 @@ export const STAGE_WORDMARK_MAX = "min(640px, 100%)";
 // is 49px at the phone breakpoint and 76px at most; the column caps it at 640.
 export const stageWordmarkSizes = (art) => wordmarkSizes(art, { small: 49, large: 76, cap: 640 });
 
-// A hero more than twice as wide as it is tall (Neon Coast's car) fills its box
-// by width and comes out half the height of the others. It spans wider instead:
-// edge to edge on a phone, and on desktop on to the page margin, 1rem short of
-// the screen's edge. Not left: the title sits beside it.
-export const isWideHero = (art) => art.art.width / art.art.height > 2;
-export const WIDE_HERO_SPAN =
-  "-left-5 -right-5 md:-left-12 md:-right-12 lg:left-0 lg:right-[calc(-1*(max(0px,(100vw_-_1280px)/2)_+_2rem))]";
-
 const SCENE_SIZES = "100vw";
 const HERO_SIZES = "(min-width:992px) 55vw, 90vw";
 // Rooms and heroes are drawn large and carry soft gradients, which banding
@@ -158,7 +150,6 @@ export default function Stage({ initialSlug }) {
   const { game, slug, line, max } = entry;
   const inSeason = hasSeason(entry, season);
   const art = artIn(entry, season);
-  const wide = isWideHero(art);
   const look = `${slug}-${inSeason ? season : "standard"}`;
 
   // The pick still waiting on its art, if any. Only the latest one lands.
@@ -420,7 +411,7 @@ export default function Stage({ initialSlug }) {
           {...swipeHandlers}
           className="b4w-parallax-hero relative order-1 min-h-[150px] touch-pan-y select-none lg:order-2 lg:h-full lg:min-h-[420px]"
         >
-          <div className={`b4w-float absolute ${wide ? `inset-y-0 ${WIDE_HERO_SPAN}` : "inset-0"}`}>
+          <div className="b4w-float absolute inset-0">
             <Image
               key={`art-${look}`}
               src={art.art}
@@ -430,7 +421,7 @@ export default function Stage({ initialSlug }) {
               loading="eager"
               sizes={HERO_SIZES}
               quality={ART_QUALITY}
-              className={`b4w-stage-hero object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]${wide ? "" : " lg:p-[6%]"}`}
+              className="b4w-stage-hero object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)] lg:p-[6%]"
             />
           </div>
         </div>

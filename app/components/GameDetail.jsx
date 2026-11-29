@@ -6,7 +6,7 @@ import GameModal from "./GameModal";
 import SeasonLaunch from "./SeasonLaunch";
 import Wordmark from "./Wordmark";
 import Reel from "./Reel";
-import { STAGE_LETTER, STAGE_WORDMARK_MAX, WIDE_HERO_SPAN, isWideHero, stageWordmarkSizes } from "./Stage";
+import { STAGE_LETTER, STAGE_WORDMARK_MAX, stageWordmarkSizes } from "./Stage";
 import { ArrowLeft, Play } from "./Icons";
 import { trackEvent } from "@/app/lib/analytics";
 import { STANDARD, seasonOptions } from "@/app/lib/seasons";
@@ -124,18 +124,15 @@ export default function GameDetail({ game, content }) {
 
           {art && (
             <div className="relative order-1 h-[34svh] min-h-[220px] lg:order-2 lg:h-[520px]">
-              {/* A wide hero spans past the box: see WIDE_HERO_SPAN. */}
-              <div className={`absolute ${isWideHero(art) ? `inset-y-0 ${WIDE_HERO_SPAN}` : "inset-0"}`}>
-                <Image
-                  src={art.art}
-                  alt=""
-                  fill
-                  priority
-                  sizes="(min-width:992px) 55vw, 90vw"
-                  quality={90}
-                  className="b4w-land-hero object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
-                />
-              </div>
+              <Image
+                src={art.art}
+                alt=""
+                fill
+                priority
+                sizes="(min-width:992px) 55vw, 90vw"
+                quality={90}
+                className="b4w-land-hero object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
+              />
             </div>
           )}
         </div>
