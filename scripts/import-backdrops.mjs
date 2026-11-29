@@ -47,6 +47,8 @@ const SLUGS = {
   "sunset-peak": "sunset-peak",
   // Marketed as Scratch Files; the marketing folder keeps the app slug.
   "scratch-files": "scratch",
+  "sunset-riders": "sunset-riders",
+  "neon-coast": "neon-coast",
 };
 
 mkdirSync(OUT, { recursive: true });

@@ -29,6 +29,8 @@ import kenoParty from "@/public/assets/img/icons/thumbnails3/keno-party.jpg";
 import diamondMine from "@/public/assets/img/icons/thumbnails3/diamond-mine.jpg";
 import sunsetPeak from "@/public/assets/img/icons/thumbnails3/sunset-peak.jpg";
 import scratchFiles from "@/public/assets/img/icons/thumbnails3/scratch-files.jpg";
+import sunsetRiders from "@/public/assets/img/icons/thumbnails3/sunset-riders.jpg";
+import neonCoast from "@/public/assets/img/icons/thumbnails3/neon-coast.jpg";
 // Wide key art per game: `<slug>.jpg` (680x440) for the homepage spotlight,
 // `<slug>-wide.jpg` (1400x430) for the banner on /games/<slug>.
 import crashBanner from "@/public/assets/img/banners/crash.jpg";
@@ -75,6 +77,10 @@ import sunsetPeakBanner from "@/public/assets/img/banners/sunset-peak.jpg";
 import sunsetPeakWide from "@/public/assets/img/banners/sunset-peak-wide.jpg";
 import scratchFilesBanner from "@/public/assets/img/banners/scratch-files.jpg";
 import scratchFilesWide from "@/public/assets/img/banners/scratch-files-wide.jpg";
+import sunsetRidersBanner from "@/public/assets/img/banners/sunset-riders.jpg";
+import sunsetRidersWide from "@/public/assets/img/banners/sunset-riders-wide.jpg";
+import neonCoastBanner from "@/public/assets/img/banners/neon-coast.jpg";
+import neonCoastWide from "@/public/assets/img/banners/neon-coast-wide.jpg";
 // Each game ships a pre-blurred 16:9 scene from its own marketing pack
 // (marketing/<game>/backgrounds/<game>_bg-main-blur.png). It is the room the
 // game is actually played in, out of focus — which is what the homepage
@@ -103,6 +109,8 @@ import kenoPartyBackdrop from "@/public/assets/img/backdrops/keno-party.jpg";
 import diamondMineBackdrop from "@/public/assets/img/backdrops/diamond-mine.jpg";
 import sunsetPeakBackdrop from "@/public/assets/img/backdrops/sunset-peak.jpg";
 import scratchFilesBackdrop from "@/public/assets/img/backdrops/scratch-files.jpg";
+import sunsetRidersBackdrop from "@/public/assets/img/backdrops/sunset-riders.jpg";
+import neonCoastBackdrop from "@/public/assets/img/backdrops/neon-coast.jpg";
 
 // A demo opens the game client straight from the CDN. With token=DEMO on a
 // deployed host the client is its own backend (../ui/lib/demo-backend): no
@@ -142,100 +150,30 @@ const demo = (client, season) =>
 //                   URL (the same client with `season` set). Puts a glyph on
 //                   the card and an entry in the launch menu. Ids must be
 //                   listed in app/lib/seasons.js; anything else is ignored.
+// ORDER IS THE LIST: newest release first, by the date of each game's release
+// post in data/news.js. Nothing is pinned; a new title goes on top. (The
+// homepage spotlight is the `featured` block, wherever it sits.)
 export const games = [
   {
-    id: "16",
+    id: "28",
+    // Multiplayer crash on a Miami coast road, on its own RGS game (the crash engine).
     category: "Crash",
-    title: "Punch",
-    banner: punchBanner,
-    bannerWide: punchWide,
-    backdrop: punchBackdrop,
-    // Four versions, 94–97 (Bet4win catalogue, 2026-10-15).
-    rtp: "94–97%",
-    volatility: "High",
-    // The insane ladder's cap (Bet4win catalogue, 2026-10-15). Three ladder
-    // profiles cap at 1,000x / 10,000x / 100,000x (punch-game/src/app/game/
-    // ladder.ts LADDER_CAP); there is no profile picker on screen yet, so rounds
-    // currently play the standard ladder (10,000x).
-    maxMultiplier: 100000,
-    image: punch,
-    status: "active",
-    url: demo("punch-game"),
-    rgsGameId: "5539fc3e4671414fb3229a9eee641720",
-    aspectRatio: "16/9",
-    // Seasonal variants: season id -> its own launch URL — see
-    // app/lib/seasons.js. Punch, Dragon, Chicken, Keno, Keno Party and Plinko
-    // are the titles with a Christmas build.
-    seasons: {
-      halloween:
-        demo("punch-game", "halloween"),
-      christmas:
-        demo("punch-game", "christmas"),
-    },
-    // Drives the homepage spotlight. Move this block to another game to change
-    // which original is featured — see <FeaturedGame /> in app/page.jsx.
-    // Figures from the Bet4win catalogue (2026-10-15) and the shipped ladders
-    // (punch-game/src/app/game/ladder.ts): three profiles — safe 1.01x first rung,
-    // 79 rungs, 1,000x; standard 1.02x, 61 rungs, 10,000x; insane 1.10x, 25
-    // rungs, 100,000x. Rounds play the standard ladder until a picker ships.
-    featured: {
-      eyebrow: "New original · Live now",
-      headline: "Every punch climbs the ladder. One too many tears the bag.",
-      body: "A first-person comic-book boxer built on our crash ladder. Every landed punch steps the multiplier up a rung, but the bust rung is drawn server-side before the round opens — so players can cash out whenever their nerve goes, then verify the round they just played.",
-      stats: [
-        { value: "94–97%", label: "RTP" },
-        { value: "61", label: "rungs to the top" },
-        // "10,000×" overflows the tile on a phone (80px in 66px at 390 wide).
-        { value: "10K×", label: "ladder top" },
-      ],
-    },
-  },
-  {
-    id: "3",
-    category: "Minefield",
-    title: "Chicken",
-    banner: chickenBanner,
-    bannerWide: chickenWide,
-    backdrop: chickenBackdrop,
-    // Seven certified payout packs ship with the engine — 92, 94, 95, 96, 97, 98
-    // and 99 — and the client renders the ladder for whichever one the live round
-    // reports, so the range is the shipping tables rather than one configured
-    // figure. (apps/chicken/src/app/game/ladders/.)
-    rtp: "92–99%",
-    // Player-chosen, and the spread IS the game rather than a footnote to it:
-    // Easy puts one car on a twenty-lane road and tops out at 19.2x, while on
-    // Expert there are ten cars and the very first lane already pays 1.92x —
-    // about a coin flip. Same shape as roulette's, for the same reason.
-    volatility: "Low–High",
-    // A full Expert crossing at RTP 99: RTP x 184,756 — ten cars on twenty lanes,
-    // all ten safe lanes cleared, a 1 in 184,756 chance (Bet4win catalogue, 2026-10-15).
-    maxMultiplier: 182908.44,
-    image: chicken,
-    status: "active",
-    url: demo("chicken"),
-    rgsGameId: "3c5e5c0ebd5f4e76b8465300b2f5f50b",
-    seasons: {
-      christmas:
-        demo("chicken", "christmas"),
-    },
-  },
-  {
-    id: "15",
-    category: "Crash",
-    title: "Crash",
-    banner: crashBanner,
-    bannerWide: crashWide,
-    backdrop: crashBackdrop,
-    // One version; the catalogue lists it as "Crash 96" with an RTP of 0.97, and
-    // the RTP column is the figure quoted (Bet4win catalogue, 2026-10-15).
+    title: "Neon Coast",
+    // Two words, so the title can't produce the URL segment on its own.
+    slug: "neon-coast",
+    banner: neonCoastBanner,
+    bannerWide: neonCoastWide,
+    backdrop: neonCoastBackdrop,
+    // Not in the Bet4win catalogue yet: it runs Crash's engine, so it carries
+    // Crash's figures (Bet4win catalogue, 2026-10-15).
     rtp: "97%",
     volatility: "High",
-    // Set server-side by CRASH_MAX_MULTIPLIER (Bet4win catalogue, 2026-10-15).
+    // Set server-side by CRASH_MAX_MULTIPLIER, as for Crash.
     maxMultiplier: 10000,
-    image: crash,
+    image: neonCoast,
     status: "active",
-    url: demo("crash"),
-    rgsGameId: "a444355ce84b419ea48869d9c15734ab",
+    url: demo("neon-coast"),
+    rgsGameId: "ea620eb8ff23445da8c861aaa28d4bec",
   },
   {
     id: "26",
@@ -264,6 +202,27 @@ export const games = [
     // The RGS game row for the RTP 96 version (the product owner, 2026-11-29).
     // The card keeps the 92–99% range above: operators can run other versions.
     rgsGameId: "3fb8c9e7d29444c2b7c7d67ec391bc9b",
+  },
+  {
+    id: "27",
+    // Multiplayer crash on a desert highway, on its own RGS game (the crash engine).
+    category: "Crash",
+    title: "Sunset Riders",
+    // Two words, so the title can't produce the URL segment on its own.
+    slug: "sunset-riders",
+    banner: sunsetRidersBanner,
+    bannerWide: sunsetRidersWide,
+    backdrop: sunsetRidersBackdrop,
+    // Not in the Bet4win catalogue yet: it runs Crash's engine, so it carries
+    // Crash's figures (Bet4win catalogue, 2026-10-15).
+    rtp: "97%",
+    volatility: "High",
+    // Set server-side by CRASH_MAX_MULTIPLIER, as for Crash.
+    maxMultiplier: 10000,
+    image: sunsetRiders,
+    status: "active",
+    url: demo("sunset-riders"),
+    rgsGameId: "de9cfddf713448398d83aa9dd756d05e",
   },
   {
     id: "25",
@@ -341,71 +300,33 @@ export const games = [
     rgsGameId: "d3c40d524d9346118c835272955e21ac",
   },
   {
-    id: "9",
+    id: "3",
     category: "Minefield",
-    title: "Dragon",
-    banner: dragonBanner,
-    bannerWide: dragonWide,
-    backdrop: dragonBackdrop,
+    title: "Chicken",
+    banner: chickenBanner,
+    bannerWide: chickenWide,
+    backdrop: chickenBackdrop,
+    // Seven certified payout packs ship with the engine — 92, 94, 95, 96, 97, 98
+    // and 99 — and the client renders the ladder for whichever one the live round
+    // reports, so the range is the shipping tables rather than one configured
+    // figure. (apps/chicken/src/app/game/ladders/.)
     rtp: "92–99%",
-    volatility: "High",
-    // Dragon 99 (Bet4win catalogue, 2026-10-15).
-    maxMultiplier: 259522.56,
-    image: dragon,
+    // Player-chosen, and the spread IS the game rather than a footnote to it:
+    // Easy puts one car on a twenty-lane road and tops out at 19.2x, while on
+    // Expert there are ten cars and the very first lane already pays 1.92x —
+    // about a coin flip. Same shape as roulette's, for the same reason.
+    volatility: "Low–High",
+    // A full Expert crossing at RTP 99: RTP x 184,756 — ten cars on twenty lanes,
+    // all ten safe lanes cleared, a 1 in 184,756 chance (Bet4win catalogue, 2026-10-15).
+    maxMultiplier: 182908.44,
+    image: chicken,
     status: "active",
-    url: demo("dragon-tower"),
-    rgsGameId: "14fdde34d95011f08de90242ac120002",
+    url: demo("chicken"),
+    rgsGameId: "3c5e5c0ebd5f4e76b8465300b2f5f50b",
     seasons: {
       christmas:
-        demo("dragon-tower", "christmas"),
+        demo("chicken", "christmas"),
     },
-    aspectRatio: "4/3",
-  },
-  {
-    id: "20",
-    category: "Cards",
-    title: "Video Poker",
-    // Two words, so the title can't produce the URL segment on its own.
-    slug: "video-poker",
-    banner: videoPokerBanner,
-    bannerWide: videoPokerWide,
-    backdrop: videoPokerBackdrop,
-    rtp: "92–99%",
-    volatility: "High",
-    // The royal flush, and the only rung that pays it: `maxWin` in
-    // video-poker/game.spec.yaml, identical across all seven paytables. The
-    // client never bakes the figure — it comes from payTableConfig at runtime —
-    // so the spec is the right thing to quote here.
-    maxMultiplier: 800,
-    image: videoPoker,
-    status: "active",
-    url: demo("video-poker"),
-    rgsGameId: "4518a8a7b97b475f83f16e473a78e3ab",
-  },
-  {
-    id: "21",
-    category: "Cards",
-    title: "Blackjack",
-    banner: blackjackBanner,
-    bannerWide: blackjackWide,
-    backdrop: blackjackBackdrop,
-    // The certified engine version IS the figure: `rules.ts` keys its rules
-    // package off `CONFIG.engineVersionRTP`, and the only version the client
-    // recognises is "99". Quoting anything else would be inventing one.
-    rtp: "99%",
-    // The base game is near coin-flip — even money on most wins, 3:2 on a
-    // natural — but the two optional side bets reach 101x, so the range is real
-    // and depends on how the player bets. Same shape as roulette.
-    volatility: "Low\u2013High",
-    // 21+3's suited three-of-a-kind, and no round can pay more than 101x of
-    // everything staked. Each bet has its own maximum: 8x on the main hand
-    // (split, then double both hands), 101x on 21+3, 26x on Perfect Pairs
-    // (Bet4win catalogue, 2026-10-15).
-    maxMultiplier: 101,
-    image: blackjack,
-    status: "active",
-    url: demo("blackjack"),
-    rgsGameId: "97c9ed6766cd46e7a8bb1c711069d655",
   },
   {
     id: "22",
@@ -435,24 +356,50 @@ export const games = [
     rgsGameId: "dde705cf2dfe4d26bf0b9306d6c7515d",
   },
   {
-    id: "17",
-    category: "Roulette",
-    title: "Roulette",
-    banner: rouletteBanner,
-    bannerWide: rouletteWide,
-    backdrop: rouletteBackdrop,
-    // Fixed by the wheel, not by configuration: a straight-up number pays 36x
-    // against 37 pockets, so 36/37 = 97.3%. Every bet type on a single-zero
-    // table returns the same figure.
-    rtp: "97.3%",
-    // Spans the range by design — an even-chance field (red/black, odd/even) is
-    // near coin-flip, a straight-up number hits 1 in 37.
-    volatility: "Low–High",
-    maxMultiplier: 36, // roulette/game.spec.yaml maxWin
-    image: roulette,
+    id: "21",
+    category: "Cards",
+    title: "Blackjack",
+    banner: blackjackBanner,
+    bannerWide: blackjackWide,
+    backdrop: blackjackBackdrop,
+    // The certified engine version IS the figure: `rules.ts` keys its rules
+    // package off `CONFIG.engineVersionRTP`, and the only version the client
+    // recognises is "99". Quoting anything else would be inventing one.
+    rtp: "99%",
+    // The base game is near coin-flip — even money on most wins, 3:2 on a
+    // natural — but the two optional side bets reach 101x, so the range is real
+    // and depends on how the player bets. Same shape as roulette.
+    volatility: "Low\u2013High",
+    // 21+3's suited three-of-a-kind, and no round can pay more than 101x of
+    // everything staked. Each bet has its own maximum: 8x on the main hand
+    // (split, then double both hands), 101x on 21+3, 26x on Perfect Pairs
+    // (Bet4win catalogue, 2026-10-15).
+    maxMultiplier: 101,
+    image: blackjack,
     status: "active",
-    url: demo("roulette"),
-    rgsGameId: "9abd83cf9b4542909b127c814eba03cb",
+    url: demo("blackjack"),
+    rgsGameId: "97c9ed6766cd46e7a8bb1c711069d655",
+  },
+  {
+    id: "20",
+    category: "Cards",
+    title: "Video Poker",
+    // Two words, so the title can't produce the URL segment on its own.
+    slug: "video-poker",
+    banner: videoPokerBanner,
+    bannerWide: videoPokerWide,
+    backdrop: videoPokerBackdrop,
+    rtp: "92–99%",
+    volatility: "High",
+    // The royal flush, and the only rung that pays it: `maxWin` in
+    // video-poker/game.spec.yaml, identical across all seven paytables. The
+    // client never bakes the figure — it comes from payTableConfig at runtime —
+    // so the spec is the right thing to quote here.
+    maxMultiplier: 800,
+    image: videoPoker,
+    status: "active",
+    url: demo("video-poker"),
+    rgsGameId: "4518a8a7b97b475f83f16e473a78e3ab",
   },
   {
     id: "19",
@@ -475,6 +422,53 @@ export const games = [
     rgsGameId: "86eb86d3a9cf4141bc9ef30e20ea514b",
   },
   {
+    id: "16",
+    category: "Crash",
+    title: "Punch",
+    banner: punchBanner,
+    bannerWide: punchWide,
+    backdrop: punchBackdrop,
+    // Four versions, 94–97 (Bet4win catalogue, 2026-10-15).
+    rtp: "94–97%",
+    volatility: "High",
+    // The insane ladder's cap (Bet4win catalogue, 2026-10-15). Three ladder
+    // profiles cap at 1,000x / 10,000x / 100,000x (punch-game/src/app/game/
+    // ladder.ts LADDER_CAP); there is no profile picker on screen yet, so rounds
+    // currently play the standard ladder (10,000x).
+    maxMultiplier: 100000,
+    image: punch,
+    status: "active",
+    url: demo("punch-game"),
+    rgsGameId: "5539fc3e4671414fb3229a9eee641720",
+    aspectRatio: "16/9",
+    // Seasonal variants: season id -> its own launch URL — see
+    // app/lib/seasons.js. Punch, Dragon, Chicken, Keno, Keno Party and Plinko
+    // are the titles with a Christmas build.
+    seasons: {
+      halloween:
+        demo("punch-game", "halloween"),
+      christmas:
+        demo("punch-game", "christmas"),
+    },
+    // Drives the homepage spotlight. Move this block to another game to change
+    // which original is featured — see <FeaturedGame /> in app/page.jsx.
+    // Figures from the Bet4win catalogue (2026-10-15) and the shipped ladders
+    // (punch-game/src/app/game/ladder.ts): three profiles — safe 1.01x first rung,
+    // 79 rungs, 1,000x; standard 1.02x, 61 rungs, 10,000x; insane 1.10x, 25
+    // rungs, 100,000x. Rounds play the standard ladder until a picker ships.
+    featured: {
+      eyebrow: "New original · Live now",
+      headline: "Every punch climbs the ladder. One too many tears the bag.",
+      body: "A first-person comic-book boxer built on our crash ladder. Every landed punch steps the multiplier up a rung, but the bust rung is drawn server-side before the round opens — so players can cash out whenever their nerve goes, then verify the round they just played.",
+      stats: [
+        { value: "94–97%", label: "RTP" },
+        { value: "61", label: "rungs to the top" },
+        // "10,000×" overflows the tile on a phone (80px in 66px at 390 wide).
+        { value: "10K×", label: "ladder top" },
+      ],
+    },
+  },
+  {
     id: "5",
     category: "Streak",
     // The game's own name is "HiLo" (apps/hilo/game.spec.yaml). Lowercasing it
@@ -492,6 +486,128 @@ export const games = [
     status: "active",
     url: demo("hilo"),
     rgsGameId: "cd1a3052f0cb479aa7c167e4f377ec96",
+  },
+  {
+    id: "18",
+    category: "Roulette",
+    title: "American Roulette",
+    // Two words, so the title can't produce the URL segment on its own.
+    slug: "american-roulette",
+    banner: americanRouletteBanner,
+    bannerWide: americanRouletteWide,
+    backdrop: americanRouletteBackdrop,
+    // 36/38 = 94.74%. The double zero is the whole difference between the two
+    // tables, and it costs the player 2.56 points of RTP.
+    rtp: "94.74%",
+    volatility: "Low–High",
+    maxMultiplier: 36, // american-roulette/game.spec.yaml maxWin
+    image: americanRoulette,
+    status: "active",
+    url: demo("american-roulette"),
+    rgsGameId: "35886cb3d441489a845c089d47264058",
+  },
+  {
+    id: "17",
+    category: "Roulette",
+    title: "Roulette",
+    banner: rouletteBanner,
+    bannerWide: rouletteWide,
+    backdrop: rouletteBackdrop,
+    // Fixed by the wheel, not by configuration: a straight-up number pays 36x
+    // against 37 pockets, so 36/37 = 97.3%. Every bet type on a single-zero
+    // table returns the same figure.
+    rtp: "97.3%",
+    // Spans the range by design — an even-chance field (red/black, odd/even) is
+    // near coin-flip, a straight-up number hits 1 in 37.
+    volatility: "Low–High",
+    maxMultiplier: 36, // roulette/game.spec.yaml maxWin
+    image: roulette,
+    status: "active",
+    url: demo("roulette"),
+    rgsGameId: "9abd83cf9b4542909b127c814eba03cb",
+  },
+  {
+    id: "8",
+    category: "Instant",
+    title: "Keno",
+    banner: kenoBanner,
+    bannerWide: kenoWide,
+    backdrop: kenoBackdrop,
+    rtp: "92–99%",
+    volatility: "High",
+    maxMultiplier: 1000, // keno/src/app/app.tsx
+    image: keno,
+    status: "active",
+    url: demo("keno"),
+    rgsGameId: "25eb025cd4bf11f08de90242ac120002",
+    seasons: {
+      christmas:
+        demo("keno", "christmas"),
+    },
+  },
+  {
+    id: "6",
+    category: "Instant",
+    title: "Wheel",
+    banner: wheelBanner,
+    bannerWide: wheelWide,
+    backdrop: wheelBackdrop,
+    rtp: "92–99%",
+    volatility: "High",
+    maxMultiplier: 49.5, // lib/components winBands.ts WIN_BANDS.wheel
+    image: wheel,
+    status: "active",
+    url: demo("wheel"),
+    rgsGameId: "8d74f1b250c74e0ca003ca551ec9bd90",
+  },
+  {
+    id: "15",
+    category: "Crash",
+    title: "Crash",
+    banner: crashBanner,
+    bannerWide: crashWide,
+    backdrop: crashBackdrop,
+    // One version; the catalogue lists it as "Crash 96" with an RTP of 0.97, and
+    // the RTP column is the figure quoted (Bet4win catalogue, 2026-10-15).
+    rtp: "97%",
+    volatility: "High",
+    // Set server-side by CRASH_MAX_MULTIPLIER (Bet4win catalogue, 2026-10-15).
+    maxMultiplier: 10000,
+    image: crash,
+    status: "active",
+    url: demo("crash"),
+    rgsGameId: "a444355ce84b419ea48869d9c15734ab",
+  },
+  {
+    id: "4",
+    category: "Instant",
+    title: "Dice",
+    banner: diceBanner,
+    bannerWide: diceWide,
+    backdrop: diceBackdrop,
+    rtp: "92–99%",
+    volatility: "High",
+    // Dice 99 (Bet4win catalogue, 2026-10-15).
+    maxMultiplier: 9900.99,
+    image: dice,
+    status: "active",
+    url: demo("dice"),
+    rgsGameId: "5dcfc14083094c6b963d0dc6ad82ba68",
+  },
+  {
+    id: "10",
+    category: "Crash",
+    title: "Limbo",
+    banner: limboBanner,
+    bannerWide: limboWide,
+    backdrop: limboBackdrop,
+    rtp: "92–99%",
+    volatility: "High",
+    maxMultiplier: 1000000, // limbo/src/app/app.tsx
+    image: limbo,
+    status: "active",
+    url: demo("limbo"),
+    rgsGameId: "17709360010649fa8f081e5c9920c42c",
   },
   {
     id: "1",
@@ -529,54 +645,25 @@ export const games = [
     },
   },
   {
-    id: "18",
-    category: "Roulette",
-    title: "American Roulette",
-    // Two words, so the title can't produce the URL segment on its own.
-    slug: "american-roulette",
-    banner: americanRouletteBanner,
-    bannerWide: americanRouletteWide,
-    backdrop: americanRouletteBackdrop,
-    // 36/38 = 94.74%. The double zero is the whole difference between the two
-    // tables, and it costs the player 2.56 points of RTP.
-    rtp: "94.74%",
-    volatility: "Low–High",
-    maxMultiplier: 36, // american-roulette/game.spec.yaml maxWin
-    image: americanRoulette,
-    status: "active",
-    url: demo("american-roulette"),
-    rgsGameId: "35886cb3d441489a845c089d47264058",
-  },
-  {
-    id: "4",
-    category: "Instant",
-    title: "Dice",
-    banner: diceBanner,
-    bannerWide: diceWide,
-    backdrop: diceBackdrop,
+    id: "9",
+    category: "Minefield",
+    title: "Dragon",
+    banner: dragonBanner,
+    bannerWide: dragonWide,
+    backdrop: dragonBackdrop,
     rtp: "92–99%",
     volatility: "High",
-    // Dice 99 (Bet4win catalogue, 2026-10-15).
-    maxMultiplier: 9900.99,
-    image: dice,
+    // Dragon 99 (Bet4win catalogue, 2026-10-15).
+    maxMultiplier: 259522.56,
+    image: dragon,
     status: "active",
-    url: demo("dice"),
-    rgsGameId: "5dcfc14083094c6b963d0dc6ad82ba68",
-  },
-  {
-    id: "6",
-    category: "Instant",
-    title: "Wheel",
-    banner: wheelBanner,
-    bannerWide: wheelWide,
-    backdrop: wheelBackdrop,
-    rtp: "92–99%",
-    volatility: "High",
-    maxMultiplier: 49.5, // lib/components winBands.ts WIN_BANDS.wheel
-    image: wheel,
-    status: "active",
-    url: demo("wheel"),
-    rgsGameId: "8d74f1b250c74e0ca003ca551ec9bd90",
+    url: demo("dragon-tower"),
+    rgsGameId: "14fdde34d95011f08de90242ac120002",
+    seasons: {
+      christmas:
+        demo("dragon-tower", "christmas"),
+    },
+    aspectRatio: "4/3",
   },
   {
     id: "7",
@@ -593,39 +680,5 @@ export const games = [
     status: "active",
     url: demo("diamonds"),
     rgsGameId: "e07d949ed84911f08de90242ac120002",
-  },
-  {
-    id: "8",
-    category: "Instant",
-    title: "Keno",
-    banner: kenoBanner,
-    bannerWide: kenoWide,
-    backdrop: kenoBackdrop,
-    rtp: "92–99%",
-    volatility: "High",
-    maxMultiplier: 1000, // keno/src/app/app.tsx
-    image: keno,
-    status: "active",
-    url: demo("keno"),
-    rgsGameId: "25eb025cd4bf11f08de90242ac120002",
-    seasons: {
-      christmas:
-        demo("keno", "christmas"),
-    },
-  },
-  {
-    id: "10",
-    category: "Crash",
-    title: "Limbo",
-    banner: limboBanner,
-    bannerWide: limboWide,
-    backdrop: limboBackdrop,
-    rtp: "92–99%",
-    volatility: "High",
-    maxMultiplier: 1000000, // limbo/src/app/app.tsx
-    image: limbo,
-    status: "active",
-    url: demo("limbo"),
-    rgsGameId: "17709360010649fa8f081e5c9920c42c",
   },
 ];

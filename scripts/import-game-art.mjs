@@ -56,6 +56,8 @@ const SLUGS = {
   "sunset-peak": "sunset-peak",
   // Marketed as Scratch Files; the marketing folder keeps the app slug.
   "scratch-files": "scratch",
+  "sunset-riders": "sunset-riders",
+  "neon-coast": "neon-coast",
   // Roadmap: announced, not yet live. App `coils-of-the-naga`; its marketing folder is named
   // for the game.
   "naga-queen": "naga-queen",

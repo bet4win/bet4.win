@@ -66,6 +66,9 @@ import minesScene from "@/public/assets/img/art/mines/scene.webp";
 import nagaQueenArt from "@/public/assets/img/art/naga-queen/art.webp";
 import nagaQueenWordmark from "@/public/assets/img/art/naga-queen/wordmark.webp";
 import nagaQueenScene from "@/public/assets/img/art/naga-queen/scene.webp";
+import neonCoastArt from "@/public/assets/img/art/neon-coast/art.webp";
+import neonCoastWordmark from "@/public/assets/img/art/neon-coast/wordmark.webp";
+import neonCoastScene from "@/public/assets/img/art/neon-coast/scene.webp";
 import plinkoArt from "@/public/assets/img/art/plinko/art.webp";
 import plinkoWordmark from "@/public/assets/img/art/plinko/wordmark.webp";
 import plinkoScene from "@/public/assets/img/art/plinko/scene.webp";
@@ -90,6 +93,9 @@ import scratchFilesScene from "@/public/assets/img/art/scratch-files/scene.webp"
 import sunsetPeakArt from "@/public/assets/img/art/sunset-peak/art.webp";
 import sunsetPeakWordmark from "@/public/assets/img/art/sunset-peak/wordmark.webp";
 import sunsetPeakScene from "@/public/assets/img/art/sunset-peak/scene.webp";
+import sunsetRidersArt from "@/public/assets/img/art/sunset-riders/art.webp";
+import sunsetRidersWordmark from "@/public/assets/img/art/sunset-riders/wordmark.webp";
+import sunsetRidersScene from "@/public/assets/img/art/sunset-riders/scene.webp";
 import videoPokerArt from "@/public/assets/img/art/video-poker/art.webp";
 import videoPokerWordmark from "@/public/assets/img/art/video-poker/wordmark.webp";
 import videoPokerScene from "@/public/assets/img/art/video-poker/scene.webp";
@@ -134,6 +140,7 @@ export const gameArt = {
   "limbo": { art: limboArt, wordmark: limboWordmark, scene: limboScene, letter: 0.77 },
   "mines": { art: minesArt, wordmark: minesWordmark, scene: minesScene, letter: 0.941 },
   "naga-queen": { art: nagaQueenArt, wordmark: nagaQueenWordmark, scene: nagaQueenScene, letter: 0.913 },
+  "neon-coast": { art: neonCoastArt, wordmark: neonCoastWordmark, scene: neonCoastScene, letter: 0.893 },
   "plinko": {
     ...{ art: plinkoArt, wordmark: plinkoWordmark, scene: plinkoScene, letter: 0.984 },
     seasons: {
@@ -150,6 +157,7 @@ export const gameArt = {
   "roulette": { art: rouletteArt, wordmark: rouletteWordmark, scene: rouletteScene, letter: 0.77 },
   "scratch-files": { art: scratchFilesArt, wordmark: scratchFilesWordmark, scene: scratchFilesScene, letter: 0.909 },
   "sunset-peak": { art: sunsetPeakArt, wordmark: sunsetPeakWordmark, scene: sunsetPeakScene, letter: 0.894 },
+  "sunset-riders": { art: sunsetRidersArt, wordmark: sunsetRidersWordmark, scene: sunsetRidersScene, letter: 0.793 },
   "video-poker": { art: videoPokerArt, wordmark: videoPokerWordmark, scene: videoPokerScene, letter: 0.964 },
   "wheel": { art: wheelArt, wordmark: wheelWordmark, scene: wheelScene, letter: 0.983 },
 };
