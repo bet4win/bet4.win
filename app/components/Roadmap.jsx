@@ -98,7 +98,7 @@ export default function Roadmap({ releases }) {
         </div>
 
         {art && (
-          <div className="relative order-3 h-[34svh] min-h-[220px] self-stretch lg:order-2 lg:h-[46svh] lg:max-h-[480px]">
+          <div className="relative order-3 h-[48svh] min-h-[300px] self-stretch lg:order-2 lg:h-[66svh] lg:max-h-[680px]">
             <div className="b4w-unveil absolute inset-0">
               <div className="b4w-float absolute inset-0">
                 <Image

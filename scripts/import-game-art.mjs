@@ -74,6 +74,8 @@ const FADE_EDGES = {
   "punch-game": ["left"],
   limbo: ["bottom"],
   "sunset-peak": ["bottom"],
+  // The queen's plinth runs off the bottom; only its foot is softened.
+  "naga-queen": ["bottom"],
 };
 
 // How far in from a cut edge the fade runs, as a share of the image. The
@@ -81,13 +83,15 @@ const FADE_EDGES = {
 // away. The seasonal Punch heroes are cut on three sides (chains, sleeve, the
 // bag's foot), and a long ramp on all three washed the whole subject out —
 // they only need the cut line itself softened.
-const FADE_RAMP = { "punch-christmas": 0.07, "punch-halloween": 0.07 };
+const FADE_RAMP = { "punch-christmas": 0.07, "punch-halloween": 0.07, "naga-queen": 0.07 };
 
 // Whole subjects that touch their canvas because they're cropped tight, not
 // because they're cut — the roulette wheels, the plinko board's corner.
 // Detection reads that as a bleed and fades the side; these keep the edges
 // they were drawn with.
-const WHOLE = new Set(["roulette", "american-roulette", "plinko"]);
+// The Naga Queen's sceptre head touches the left edge: a long fade there washed
+// it out to half opacity, and the default bottom ramp ate into her plinth.
+const WHOLE = new Set(["roulette", "american-roulette", "plinko", "naga-queen"]);
 
 // Packs keyed off a green screen whose edges still carry green painted into
 // the art itself (the ibex's fur tips). A key can't remove colour that belongs
