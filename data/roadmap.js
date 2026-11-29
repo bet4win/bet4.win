@@ -11,7 +11,7 @@
 // it. A roadmap that only ever shows unkept promises is a wish list — the nodes an operator can
 // check against the catalogue above are the whole reason to believe the rest of it. Delivered
 // titles rotate off once newer ones have proved the cadence (Chicken, September, did on
-// 2026-10-15).
+// 2026-10-15; Diamond Mine and Keno Party, October, on 2026-11-29).
 //
 // A delivered title is deliberately never the "next" one: `upcomingReleases` skips it when it
 // picks `nextId`, so the accent stays on what is actually still coming. Its live catalogue entry
@@ -19,7 +19,8 @@
 // mechanic and a month.
 //
 // !! SHIP WINDOWS ARE UNCONFIRMED except the delivered ones, which are facts rather
-// than forecasts. The rest is placed on the "a new original every month" cadence
+// than forecasts, and those the product owner has signed off (marked on the entry:
+// Naga Queen's December, 2026-11-29). The rest is placed on the "a new original every month" cadence
 // the rest of the site promises. Those are the one thing on this page nobody can
 // check from the outside, so they want a real sign-off before this goes live —
 // edit `ships` below and nothing else changes.
@@ -27,29 +28,6 @@
 // `ships` is YYYY-MM. It is parsed, not printed: the section sorts on it, labels
 // it, and works out which title is next.
 export const roadmap = [
-  {
-    id: "diamond-mine",
-    title: "Diamond Mine",
-    category: "Crash",
-    ships: "2026-10",
-    delivered: true,
-    // Mechanic, not flavour. An operator scanning the rail is asking "is this
-    // another one of the same" — so each line has to say what the player is
-    // actually doing. Condensed from the game's own spec (apps/diamond-mine/
-    // game.spec.yaml in the games repo), not written from scratch.
-    teaser:
-      "First-person dwarven mining on the crash ladder. Swing until the pillar fails — or cash out before the roof does.",
-  },
-  {
-    id: "keno-party",
-    title: "Keno Party",
-    category: "Instant",
-    ships: "2026-10",
-    delivered: true,
-    // Condensed from the game's own rules copy (multiplayer-keno/public/locales/en/game.json).
-    teaser:
-      "Keno on a shared draw. Every player at the table picks up to ten numbers, then one draw settles every ticket at once.",
-  },
   {
     id: "sunset-peak",
     title: "Sunset Peak",
@@ -79,8 +57,7 @@ export const roadmap = [
     title: "Naga Queen",
     // The first reel slot in the catalogue: 5 reels, 3 rows, 25 fixed lines.
     category: "Slots",
-    // UNCONFIRMED: the next month on the one-a-month cadence. The product owner
-    // named it the next title on 2026-11-29; the month wants their sign-off.
+    // December: confirmed by the product owner, 2026-11-29.
     ships: "2026-12",
     // Condensed from the game's own rules copy (coils-of-the-naga/public/locales/en/game.json).
     teaser:

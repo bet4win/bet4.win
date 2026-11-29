@@ -207,6 +207,10 @@ export const PARAM_SCHEMAS = {
   ],
   Crash: [],
   Diamonds: [],
+  // rgs-originals-scratch verifyFairness takes the card (bet-structure-documentation §8.4).
+  "Scratch Files": [
+    { name: "card", label: "Card", type: "select", options: ["starter", "classic", "highroller"], default: "classic" },
+  ],
 };
 
 // Build the list of verifiable games from data/games.js (live games with a real

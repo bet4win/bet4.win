@@ -261,9 +261,9 @@ export const games = [
     image: scratchFiles,
     status: "active",
     url: demo("scratch"),
-    // No rgsGameId yet: the game's operator `games` row does not exist, so its
-    // spec and the demo backend carry a placeholder id. Add it once the row is
-    // created; until then the fairness page leaves Scratch Files out.
+    // The RGS game row for the RTP 96 version (the product owner, 2026-11-29).
+    // The card keeps the 92–99% range above: operators can run other versions.
+    rgsGameId: "3fb8c9e7d29444c2b7c7d67ec391bc9b",
   },
   {
     id: "25",
