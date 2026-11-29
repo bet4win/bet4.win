@@ -93,7 +93,13 @@ const FADE_RAMP = { "punch-christmas": 0.07, "punch-halloween": 0.07, "naga-quee
 // they were drawn with.
 // The Naga Queen's sceptre head touches the left edge: a long fade there washed
 // it out to half opacity, and the default bottom ramp ate into her plinth.
-const WHOLE = new Set(["roulette", "american-roulette", "plinko", "naga-queen"]);
+// The two road games' vehicles are whole too: the tyres touch the bottom edge.
+const WHOLE = new Set(["roulette", "american-roulette", "plinko", "naga-queen", "neon-coast", "sunset-riders"]);
+
+// Vehicles that stand on their scene's road rather than floating in front of
+// it: the site anchors their cut-out to the bottom of its box, where the road
+// is, and keeps it still (data/gameArt.js `grounded`).
+const GROUNDED = new Set(["neon-coast", "sunset-riders"]);
 
 // Packs keyed off a green screen whose edges still carry green painted into
 // the art itself (the ibex's fur tips). A key can't remove colour that belongs
@@ -253,7 +259,7 @@ async function importSet(dir, outDir, { hero = false } = {}) {
     blur: path.join(SRC, dir, "backgrounds", `${dir}_bg-main-blur.png`),
   };
   mkdirSync(outDir, { recursive: true });
-  const facts = {};
+  const facts = { grounded: GROUNDED.has(dir) };
   for (const [kind, src] of Object.entries(sources)) {
     if (!existsSync(src)) {
       if (kind === "blur") continue;
@@ -317,7 +323,7 @@ const entry = (key, dirPath, f) => {
   const name = (k) => `${id(key)}${k[0].toUpperCase()}${k.slice(1)}`;
   const kinds = ["art", "wordmark", "scene", ...(f.blur ? ["blur"] : [])];
   for (const k of kinds) imports.push(`import ${name(k)} from "@/public/assets/img/art/${dirPath}/${k}.webp";`);
-  return `{ ${kinds.map((k) => `${k}: ${name(k)}`).join(", ")}, letter: ${f.letter}${f.framed ? ", framed: true" : ""} }`;
+  return `{ ${kinds.map((k) => `${k}: ${name(k)}`).join(", ")}, letter: ${f.letter}${f.framed ? ", framed: true" : ""}${f.grounded ? ", grounded: true" : ""} }`;
 };
 const body = Object.keys(SLUGS)
   .sort()
@@ -336,6 +342,8 @@ const lines = [
   "// share of the wordmark's height its lettering takes up (<Wordmark> sizes by",
   "// it). `framed` marks a key visual that is a whole picture rather than a",
   "// cut-out; those sets also carry `blur`, the out-of-focus room it stands in.",
+  "// `grounded` marks a vehicle that stands on its scene's road: anchored to",
+  "// the bottom of its box and kept still.",
   "// `seasons` holds the seasonal builds' sets, keyed by season id.",
   ...imports,
   "",

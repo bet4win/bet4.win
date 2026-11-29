@@ -53,6 +53,28 @@ export const STAGE_WORDMARK_MAX = "min(640px, 100%)";
 // is 49px at the phone breakpoint and 76px at most; the column caps it at 640.
 export const stageWordmarkSizes = (art) => wordmarkSizes(art, { small: 49, large: 76, cap: 640 });
 
+// Placement for a `grounded` hero (data/gameArt.js): on the floor of its box,
+// a tight contact shadow rather than the floating heroes' long drop.
+export const GROUNDED_HERO = "object-bottom drop-shadow-[0_6px_6px_rgba(0,0,0,0.75)] lg:px-[6%]";
+
+// Below lg the hero is stacked above the copy, over the sky of the full-page
+// room, so a grounded vehicle gets its own crop of the room inside its box: the
+// box's full width, up under the header, and sized so the box's bottom edge (the
+// tyres) falls 85% of the way down the picture, on the road. Pure CSS: the box's
+// height is whatever the layout leaves, and the offsets are shares of it.
+// (bottom = -(15/85) x (the 120px above the box + its height).)
+export function GroundedRoom({ scene }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -inset-x-5 -top-[120px] bottom-[calc(-17.65%_-_21px)] -z-10 [mask-image:linear-gradient(to_bottom,black_88%,transparent)] md:-inset-x-12 lg:hidden"
+    >
+      <Image src={scene} alt="" fill sizes="100vw" quality={ART_QUALITY} className="object-cover object-bottom" />
+      <div className="absolute inset-0 bg-gradient-to-b from-bg/80 via-bg/10 to-transparent" />
+    </div>
+  );
+}
+
 const SCENE_SIZES = "100vw";
 const HERO_SIZES = "(min-width:992px) 55vw, 90vw";
 // Rooms and heroes are drawn large and carry soft gradients, which banding
@@ -295,7 +317,7 @@ export default function Stage({ initialSlug }) {
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-bg"
     >
       {/* The room, oversized by the parallax's reach so its edges never show. */}
-      <div aria-hidden="true" className="b4w-parallax-scene absolute -inset-6 -z-10 !w-auto">
+      <div aria-hidden="true" className={`b4w-parallax-scene absolute -inset-6 -z-10 !w-auto${art.grounded ? " max-lg:hidden" : ""}`}>
         {under && (
           <Image
             key={`under-${under.src ?? under}`}
@@ -411,7 +433,10 @@ export default function Stage({ initialSlug }) {
           {...swipeHandlers}
           className="b4w-parallax-hero relative order-1 min-h-[150px] touch-pan-y select-none lg:order-2 lg:h-full lg:min-h-[420px]"
         >
-          <div className="b4w-float absolute inset-0">
+          {/* A grounded vehicle stands on the room's road: anchored to the
+              bottom of the box and held still, its shadow under its tyres. */}
+          {art.grounded && <GroundedRoom key={`room-${look}`} scene={art.scene} />}
+          <div className={`${art.grounded ? "" : "b4w-float "}absolute inset-0`}>
             <Image
               key={`art-${look}`}
               src={art.art}
@@ -421,7 +446,7 @@ export default function Stage({ initialSlug }) {
               loading="eager"
               sizes={HERO_SIZES}
               quality={ART_QUALITY}
-              className="b4w-stage-hero object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)] lg:p-[6%]"
+              className={`b4w-stage-hero object-contain ${art.grounded ? GROUNDED_HERO : "drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)] lg:p-[6%]"}`}
             />
           </div>
         </div>
