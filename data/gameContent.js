@@ -98,6 +98,24 @@ export const gameContent = {
       "Winnings are rounded down to the smallest currency unit (e.g., one cent).",
     ],
   },
+  "sunset-riders": {
+    source: "sunset-riders/public/locales/en/game.json",
+    paragraphs: [
+      "Sunset Riders is a multiplayer crash game. A biker rides a desert highway into the sunset, and the multiplier climbs with his speed. Place your bet before the ride starts and cash out whenever you like to lock in your winnings.",
+      "You can set an automatic cashout multiplier so the game cashes you out the moment the ride reaches your target.",
+      "The ride can end at any moment: the camera stops following and the rider rides off alone into the sunset. Any bet still riding is lost. The longer you ride, the bigger the reward — and the bigger the risk.",
+      "Multipliers are shown rounded down to two decimal places, and winnings are rounded down to the smallest currency unit (e.g., one cent).",
+    ],
+  },
+  "neon-coast": {
+    source: "neon-coast/public/locales/en/game.json",
+    paragraphs: [
+      "Neon Coast is a multiplayer crash game. A red supercar cruises a Miami beachfront road at midnight, and the multiplier climbs with its speed. Place your bet before the ride starts and cash out whenever you like to lock in your winnings.",
+      "You can set an automatic cashout multiplier so the game cashes you out the moment the ride reaches your target.",
+      "The ride can end at any moment: the camera stops following and the car pulls away alone down the coast road. Any bet still riding is lost. The longer you ride, the bigger the reward — and the bigger the risk.",
+      "Multipliers are shown rounded down to two decimal places, and winnings are rounded down to the smallest currency unit (e.g., one cent).",
+    ],
+  },
   crash: {
     source: "crash/public/locales/en/game.json",
     paragraphs: [
