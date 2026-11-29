@@ -745,7 +745,7 @@ export const posts = [
       {
         type: "ul",
         items: [
-          "RTP 97%.",
+          "RTP 96%.",
           "High volatility.",
           "Up to 10,000× on a round, set server-side. Operators can enforce a lower per-bet cap.",
           "Per-round provable fairness: the crash point is drawn and committed before the round opens, and the seed is published once it has closed — so nobody, including us, can move it while the multiplier is running.",
@@ -1550,7 +1550,7 @@ export const posts = [
       {
         type: "ul",
         items: [
-          "RTP 97%.",
+          "RTP 96%.",
           "High volatility.",
           "Up to 10,000× on a round, set server-side. Operators can enforce a lower per-bet cap.",
           "Per-round provable fairness: the end of the ride is drawn and committed before the round opens, and the seed is published once it has closed.",
@@ -1599,7 +1599,7 @@ export const posts = [
       {
         type: "ul",
         items: [
-          "RTP 97%.",
+          "RTP 96%.",
           "High volatility.",
           "Up to 10,000× on a round, set server-side. Operators can enforce a lower per-bet cap.",
           "Per-round provable fairness: the end of the ride is drawn and committed before the round opens, and the seed is published once it has closed.",

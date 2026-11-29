@@ -165,8 +165,8 @@ export const games = [
     bannerWide: neonCoastWide,
     backdrop: neonCoastBackdrop,
     // Not in the Bet4win catalogue yet: it runs Crash's engine, so it carries
-    // Crash's figures (Bet4win catalogue, 2026-10-15).
-    rtp: "97%",
+    // Crash's figures.
+    rtp: "96%",
     volatility: "High",
     // Set server-side by CRASH_MAX_MULTIPLIER, as for Crash.
     maxMultiplier: 10000,
@@ -214,8 +214,8 @@ export const games = [
     bannerWide: sunsetRidersWide,
     backdrop: sunsetRidersBackdrop,
     // Not in the Bet4win catalogue yet: it runs Crash's engine, so it carries
-    // Crash's figures (Bet4win catalogue, 2026-10-15).
-    rtp: "97%",
+    // Crash's figures.
+    rtp: "96%",
     volatility: "High",
     // Set server-side by CRASH_MAX_MULTIPLIER, as for Crash.
     maxMultiplier: 10000,
@@ -567,9 +567,10 @@ export const games = [
     banner: crashBanner,
     bannerWide: crashWide,
     backdrop: crashBackdrop,
-    // One version; the catalogue lists it as "Crash 96" with an RTP of 0.97, and
-    // the RTP column is the figure quoted (Bet4win catalogue, 2026-10-15).
-    rtp: "97%",
+    // One version, "Crash 96". The Bet4win catalogue (2026-10-15) quoted an
+    // RTP of 0.97; the engine runs 96, and that is what we announce (the
+    // product owner, 2026-11-30).
+    rtp: "96%",
     volatility: "High",
     // Set server-side by CRASH_MAX_MULTIPLIER (Bet4win catalogue, 2026-10-15).
     maxMultiplier: 10000,
