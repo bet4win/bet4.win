@@ -126,7 +126,8 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Stage initialSlug="punch" />
+      {/* Opens on the first game in the lobby: the newest release. */}
+      <Stage />
       {/* Computed here rather than inside the component — the "this month"
           label depends on the date, and deriving that on the client would
           disagree with this markup across a month boundary. */}
