@@ -53,27 +53,13 @@ export const STAGE_WORDMARK_MAX = "min(640px, 100%)";
 // is 49px at the phone breakpoint and 76px at most; the column caps it at 640.
 export const stageWordmarkSizes = (art) => wordmarkSizes(art, { small: 49, large: 76, cap: 640 });
 
-// Placement for a `grounded` hero (data/gameArt.js): on the floor of its box,
-// a tight contact shadow rather than the floating heroes' long drop.
-export const GROUNDED_HERO = "object-bottom drop-shadow-[0_6px_6px_rgba(0,0,0,0.75)] lg:px-[6%]";
-
-// Below lg the hero is stacked above the copy, over the sky of the full-page
-// room, so a grounded vehicle gets its own crop of the room inside its box: the
-// box's full width, up under the header, and sized so the box's bottom edge (the
-// tyres) falls 85% of the way down the picture, on the road. Pure CSS: the box's
-// height is whatever the layout leaves, and the offsets are shares of it.
-// (bottom = -(15/85) x (the 120px above the box + its height).)
-export function GroundedRoom({ scene }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute -inset-x-5 -top-[120px] bottom-[calc(-17.65%_-_21px)] -z-10 [mask-image:linear-gradient(to_bottom,black_88%,transparent)] md:-inset-x-12 lg:hidden"
-    >
-      <Image src={scene} alt="" fill sizes="100vw" quality={ART_QUALITY} className="object-cover object-bottom" />
-      <div className="absolute inset-0 bg-gradient-to-b from-bg/80 via-bg/10 to-transparent" />
-    </div>
-  );
-}
+// A hero more than twice as wide as it is tall (Neon Coast's car) fills its box
+// by width and comes out half the height of the others. It spans wider instead:
+// edge to edge on a phone, and on desktop on to the page margin, 1rem short of
+// the screen's edge. Not left: the title sits beside it.
+export const isWideHero = (art) => art.art.width / art.art.height > 2;
+export const WIDE_HERO_SPAN =
+  "-left-5 -right-5 md:-left-12 md:-right-12 lg:left-0 lg:right-[calc(-1*(max(0px,(100vw_-_1280px)/2)_+_2rem))]";
 
 const SCENE_SIZES = "100vw";
 const HERO_SIZES = "(min-width:992px) 55vw, 90vw";
@@ -172,6 +158,7 @@ export default function Stage({ initialSlug }) {
   const { game, slug, line, max } = entry;
   const inSeason = hasSeason(entry, season);
   const art = artIn(entry, season);
+  const wide = isWideHero(art);
   const look = `${slug}-${inSeason ? season : "standard"}`;
 
   // The pick still waiting on its art, if any. Only the latest one lands.
@@ -317,7 +304,7 @@ export default function Stage({ initialSlug }) {
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-bg"
     >
       {/* The room, oversized by the parallax's reach so its edges never show. */}
-      <div aria-hidden="true" className={`b4w-parallax-scene absolute -inset-6 -z-10 !w-auto${art.grounded ? " max-lg:hidden" : ""}`}>
+      <div aria-hidden="true" className="b4w-parallax-scene absolute -inset-6 -z-10 !w-auto">
         {under && (
           <Image
             key={`under-${under.src ?? under}`}
@@ -433,10 +420,7 @@ export default function Stage({ initialSlug }) {
           {...swipeHandlers}
           className="b4w-parallax-hero relative order-1 min-h-[150px] touch-pan-y select-none lg:order-2 lg:h-full lg:min-h-[420px]"
         >
-          {/* A grounded vehicle stands on the room's road: anchored to the
-              bottom of the box and held still, its shadow under its tyres. */}
-          {art.grounded && <GroundedRoom key={`room-${look}`} scene={art.scene} />}
-          <div className={`${art.grounded ? "" : "b4w-float "}absolute inset-0`}>
+          <div className={`b4w-float absolute ${wide ? `inset-y-0 ${WIDE_HERO_SPAN}` : "inset-0"}`}>
             <Image
               key={`art-${look}`}
               src={art.art}
@@ -446,7 +430,7 @@ export default function Stage({ initialSlug }) {
               loading="eager"
               sizes={HERO_SIZES}
               quality={ART_QUALITY}
-              className={`b4w-stage-hero object-contain ${art.grounded ? GROUNDED_HERO : "drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)] lg:p-[6%]"}`}
+              className={`b4w-stage-hero object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]${wide ? "" : " lg:p-[6%]"}`}
             />
           </div>
         </div>

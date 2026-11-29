@@ -5,8 +5,6 @@
 // share of the wordmark's height its lettering takes up (<Wordmark> sizes by
 // it). `framed` marks a key visual that is a whole picture rather than a
 // cut-out; those sets also carry `blur`, the out-of-focus room it stands in.
-// `grounded` marks a vehicle that stands on its scene's road: anchored to
-// the bottom of its box and kept still.
 // `seasons` holds the seasonal builds' sets, keyed by season id.
 import americanRouletteArt from "@/public/assets/img/art/american-roulette/art.webp";
 import americanRouletteWordmark from "@/public/assets/img/art/american-roulette/wordmark.webp";
@@ -142,7 +140,7 @@ export const gameArt = {
   "limbo": { art: limboArt, wordmark: limboWordmark, scene: limboScene, letter: 0.77 },
   "mines": { art: minesArt, wordmark: minesWordmark, scene: minesScene, letter: 0.941 },
   "naga-queen": { art: nagaQueenArt, wordmark: nagaQueenWordmark, scene: nagaQueenScene, letter: 0.913 },
-  "neon-coast": { art: neonCoastArt, wordmark: neonCoastWordmark, scene: neonCoastScene, letter: 0.893, grounded: true },
+  "neon-coast": { art: neonCoastArt, wordmark: neonCoastWordmark, scene: neonCoastScene, letter: 0.893 },
   "plinko": {
     ...{ art: plinkoArt, wordmark: plinkoWordmark, scene: plinkoScene, letter: 0.984 },
     seasons: {
@@ -159,7 +157,7 @@ export const gameArt = {
   "roulette": { art: rouletteArt, wordmark: rouletteWordmark, scene: rouletteScene, letter: 0.77 },
   "scratch-files": { art: scratchFilesArt, wordmark: scratchFilesWordmark, scene: scratchFilesScene, letter: 0.909 },
   "sunset-peak": { art: sunsetPeakArt, wordmark: sunsetPeakWordmark, scene: sunsetPeakScene, letter: 0.894 },
-  "sunset-riders": { art: sunsetRidersArt, wordmark: sunsetRidersWordmark, scene: sunsetRidersScene, letter: 0.793, grounded: true },
+  "sunset-riders": { art: sunsetRidersArt, wordmark: sunsetRidersWordmark, scene: sunsetRidersScene, letter: 0.793 },
   "video-poker": { art: videoPokerArt, wordmark: videoPokerWordmark, scene: videoPokerScene, letter: 0.964 },
   "wheel": { art: wheelArt, wordmark: wheelWordmark, scene: wheelScene, letter: 0.983 },
 };
