@@ -2,7 +2,8 @@
 //
 // Adding one: append to `posts` with a new `slug`, and the index page, the post
 // page, the homepage strip, the sitemap and the JSON-LD all pick it up. Order in
-// this array does not matter; everything sorts on `date`.
+// this array does not matter; everything sorts on `date`, then the optional
+// `time` ("HH:MM", UTC) that breaks a same-day tie.
 //
 // `body` is a block list rather than a string of HTML or MDX. MDX would mean a
 // build dependency and a second authoring language for four paragraphs; raw HTML
@@ -1616,6 +1617,8 @@ export const posts = [
     slug: "santas-ride-release",
     kicker: "Release",
     date: "2026-11-30",
+    // Announced after Sunset Riders the same day: the newsroom leads with it.
+    time: "18:00",
     title: "Santa's Ride is live: a present for every cash-out",
     dek: "Multiplayer crash on Christmas Eve. Santa rides his motorbike up a snowy mountain road, the multiplier climbs with his speed, and every cash-out is a present falling out of his sack.",
     image: {

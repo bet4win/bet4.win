@@ -74,6 +74,17 @@ export const roadmap = [
       "Multiplayer crash on a desert highway. The multiplier climbs with the biker's speed — cash out before he rides off into the sunset.",
   },
   {
+    id: "santas-ride",
+    title: "Santa's Ride",
+    category: "Crash",
+    ships: "2026-11",
+    // Delivered: released 2026-11-30 (its release post), in time for December.
+    delivered: true,
+    // Condensed from the game's own rules copy (santas-ride/public/locales/en/game.json).
+    teaser:
+      "Multiplayer crash on Christmas Eve. The multiplier climbs with Santa's speed up a snowy mountain road, and every cash-out is a present falling out of his sack.",
+  },
+  {
     id: "naga-queen",
     // The repo slug is `coils-of-the-naga`; the game is marketed as Naga Queen.
     title: "Naga Queen",

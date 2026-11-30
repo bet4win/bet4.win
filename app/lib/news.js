@@ -4,8 +4,11 @@ import { newsArt } from "@/data/newsArt";
 // Newest first. Everything that lists posts goes through this rather than
 // reading `posts` directly, so the order is decided in one place and a post
 // added at the bottom of the data file still appears at the top of the page.
+// Two posts on one day keep the data file's order unless one gives a `time`
+// ("HH:MM", UTC): it only breaks ties, so the date stays the one fact shown.
+const postKey = (p) => `${p.date}T${p.time ?? "00:00"}`;
 export function allPosts() {
-  return [...posts].sort((a, b) => b.date.localeCompare(a.date));
+  return [...posts].sort((a, b) => postKey(b).localeCompare(postKey(a)));
 }
 
 // The kinds of post the /news tabs split the newsroom into, keyed on each
