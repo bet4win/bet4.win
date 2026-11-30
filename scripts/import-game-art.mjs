@@ -58,12 +58,20 @@ const SLUGS = {
   "scratch-files": "scratch",
   "sunset-riders": "sunset-riders",
   "neon-coast": "neon-coast",
+  "santas-ride": "santas-ride",
   // Roadmap: announced, not yet live. App `coils-of-the-naga`; its marketing folder is named
   // for the game.
   "naga-queen": "naga-queen",
 };
 
 const HERO = new Set(["chicken", "dragon", "roulette", "american-roulette"]);
+
+// Games that only exist in one season: their standard art IS that season's,
+// so the lobby's season switch keeps them on the rail with the art they
+// always wear (Santa's Ride is Christmas through and through). Written as the
+// same set twice, so no file is imported twice. games.js gives them no
+// `seasons` launch URL: there is no second build to choose.
+const SEASON_ONLY = { "santas-ride": ["christmas"] };
 
 // Seasonal builds that have their own marketing pack: slug -> season id ->
 // marketing folder. Season ids match app/lib/seasons.js and data/games.js.
@@ -325,6 +333,10 @@ const body = Object.keys(SLUGS)
   .map((slug) => {
     const base = entry(slug, slug, facts[slug].base);
     const seasons = Object.entries(facts[slug].seasons);
+    if (SEASON_ONLY[slug]) {
+      const s = SEASON_ONLY[slug].map((season) => `${season}: ${base}`).join(",\n      ");
+      return `  "${slug}": {\n    ...${base},\n    seasons: {\n      ${s},\n    },\n  },`;
+    }
     if (!seasons.length) return `  "${slug}": ${base},`;
     const s = seasons.map(([season, f]) => `${season}: ${entry(`${slug}-${season}`, `${slug}/${season}`, f)}`).join(",\n      ");
     return `  "${slug}": {\n    ...${base},\n    seasons: {\n      ${s},\n    },\n  },`;

@@ -31,6 +31,7 @@ import sunsetPeak from "@/public/assets/img/icons/thumbnails3/sunset-peak.jpg";
 import scratchFiles from "@/public/assets/img/icons/thumbnails3/scratch-files.jpg";
 import sunsetRiders from "@/public/assets/img/icons/thumbnails3/sunset-riders.jpg";
 import neonCoast from "@/public/assets/img/icons/thumbnails3/neon-coast.jpg";
+import santasRide from "@/public/assets/img/icons/thumbnails3/santas-ride.jpg";
 // Wide key art per game: `<slug>.jpg` (680x440) for the homepage spotlight,
 // `<slug>-wide.jpg` (1400x430) for the banner on /games/<slug>.
 import crashBanner from "@/public/assets/img/banners/crash.jpg";
@@ -81,6 +82,8 @@ import sunsetRidersBanner from "@/public/assets/img/banners/sunset-riders.jpg";
 import sunsetRidersWide from "@/public/assets/img/banners/sunset-riders-wide.jpg";
 import neonCoastBanner from "@/public/assets/img/banners/neon-coast.jpg";
 import neonCoastWide from "@/public/assets/img/banners/neon-coast-wide.jpg";
+import santasRideBanner from "@/public/assets/img/banners/santas-ride.jpg";
+import santasRideWide from "@/public/assets/img/banners/santas-ride-wide.jpg";
 // Each game ships a pre-blurred 16:9 scene from its own marketing pack
 // (marketing/<game>/backgrounds/<game>_bg-main-blur.png). It is the room the
 // game is actually played in, out of focus — which is what the homepage
@@ -111,6 +114,7 @@ import sunsetPeakBackdrop from "@/public/assets/img/backdrops/sunset-peak.jpg";
 import scratchFilesBackdrop from "@/public/assets/img/backdrops/scratch-files.jpg";
 import sunsetRidersBackdrop from "@/public/assets/img/backdrops/sunset-riders.jpg";
 import neonCoastBackdrop from "@/public/assets/img/backdrops/neon-coast.jpg";
+import santasRideBackdrop from "@/public/assets/img/backdrops/santas-ride.jpg";
 
 // A demo opens the game client straight from the CDN. With token=DEMO on a
 // deployed host the client is its own backend (../ui/lib/demo-backend): no
@@ -154,6 +158,31 @@ const demo = (client, season) =>
 // post in data/news.js. Nothing is pinned; a new title goes on top. (The
 // homepage spotlight is the `featured` block, wherever it sits.)
 export const games = [
+  {
+    id: "29",
+    // Multiplayer crash on a snowy mountain road on Christmas Eve, on its own RGS
+    // game (the crash engine). A Christmas title, not a seasonal build: it has no
+    // `seasons` (there is no second build to launch), and its art carries a
+    // `christmas` set that is its own (scripts/import-game-art.mjs SEASON_ONLY),
+    // so the lobby's Christmas switch keeps it on the rail.
+    category: "Crash",
+    title: "Santa's Ride",
+    // The apostrophe and the space: the title can't produce the URL segment.
+    slug: "santas-ride",
+    banner: santasRideBanner,
+    bannerWide: santasRideWide,
+    backdrop: santasRideBackdrop,
+    // Not in the Bet4win catalogue yet: it runs Crash's engine, so it carries
+    // Crash's figures, as Sunset Riders does.
+    rtp: "96%",
+    volatility: "High",
+    // Set server-side by CRASH_MAX_MULTIPLIER, as for Crash.
+    maxMultiplier: 10000,
+    image: santasRide,
+    status: "active",
+    url: demo("santas-ride"),
+    rgsGameId: "827063db9dae4643b7e1036f0569432a",
+  },
   {
     id: "27",
     // Multiplayer crash on a desert highway, on its own RGS game (the crash engine).

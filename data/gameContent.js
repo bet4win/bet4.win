@@ -98,6 +98,15 @@ export const gameContent = {
       "Multipliers are shown rounded down to two decimal places, and winnings are rounded down to the smallest currency unit (e.g., one cent).",
     ],
   },
+  "santas-ride": {
+    source: "santas-ride/public/locales/en/game.json",
+    paragraphs: [
+      "Santa's Ride is a multiplayer crash game. On Christmas Eve night Santa rides his motorbike up a snowy mountain road, and the multiplier climbs with his speed. Place your bet before the ride starts and cash out whenever you like to lock in your winnings. Every cashout, yours or another player's, is a present falling out of Santa's sack.",
+      "You can set an automatic cashout multiplier so the game cashes you out the moment the ride reaches your target.",
+      "The ride can end at any moment: the camera stops following and Santa rides on alone toward the North Pole glow on the horizon. Any bet still riding is lost. The longer you ride, the bigger the reward — and the bigger the risk.",
+      "Multipliers are shown rounded down to two decimal places, and winnings are rounded down to the smallest currency unit (e.g., one cent).",
+    ],
+  },
   "neon-coast": {
     source: "neon-coast/public/locales/en/game.json",
     paragraphs: [
