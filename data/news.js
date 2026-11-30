@@ -1612,4 +1612,53 @@ export const posts = [
       },
     ],
   },
+  {
+    slug: "santas-ride-release",
+    kicker: "Release",
+    date: "2026-11-30",
+    title: "Santa's Ride is live: a present for every cash-out",
+    dek: "Multiplayer crash on Christmas Eve. Santa rides his motorbike up a snowy mountain road, the multiplier climbs with his speed, and every cash-out is a present falling out of his sack.",
+    image: {
+      kind: "release",
+      art: "santas-ride",
+      alt: "Santa's Ride lobby tile: Santa on a red-and-gold motorbike seen from the rear three-quarter, his sack of presents on the saddlebag and a gift popping out, under a cool blue glow",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Santa's Ride is live on the Bet4.win RGS and available to every operator on the integration, in time for December.",
+      },
+      {
+        type: "p",
+        text: "It is a multiplayer crash game. On Christmas Eve night Santa rides his motorbike up a snowy mountain road, and the multiplier climbs with his speed. Bets go on before the ride starts; from then on, a player can cash out whenever they like and lock in whatever the multiplier reads.",
+      },
+      {
+        type: "p",
+        text: "Every cash-out, the player's own or anyone else's at the table, is a present falling out of Santa's sack onto the road, with its multiplier on it — so the whole table watches the ride empty the sack.",
+      },
+      {
+        type: "pull",
+        text: "Every cash-out falls out of the sack.",
+      },
+      {
+        type: "p",
+        text: "The ride can end at any moment: the camera stops following, and Santa rides on alone toward the North Pole glow on the horizon. Any bet still riding goes with him. An automatic cash-out takes the decision in advance: set a target multiplier and the game cashes out the moment the ride reaches it.",
+      },
+      { type: "h2", text: "The figures" },
+      {
+        type: "ul",
+        items: [
+          "RTP 96%.",
+          "High volatility.",
+          "Up to 10,000× on a round, set server-side. Operators can enforce a lower per-bet cap.",
+          "Per-round provable fairness: the end of the ride is drawn and committed before the round opens, and the seed is published once it has closed.",
+        ],
+      },
+      { type: "h2", text: "Availability" },
+      {
+        type: "p",
+        text: "Santa's Ride ships on the same connection as the rest of the catalogue, in full white-label branding, and is demo-playable before it goes anywhere near a live lobby. Territory availability is set at the operator level, against their own licences.",
+      },
+    ],
+  },
 ];
