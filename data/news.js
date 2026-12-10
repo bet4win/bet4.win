@@ -70,8 +70,8 @@ export const posts = [
     slug: "naga-queen-release",
     kicker: "Release",
     date: "2026-12-10",
-    title: "Naga Queen is live: our first reel slot",
-    dek: "Five reels, twenty-five lines and a serpent queen who climbs her ladder every free spin, from ×1 to ×300.",
+    title: "Our first reel slot: Naga Queen is live",
+    dek: "Bet4.win's first slot. Five reels, twenty-five lines and a serpent queen who climbs her ladder every free spin, from ×1 to ×300, on the connection operators already have.",
     image: {
       kind: "release",
       art: "naga-queen",
@@ -80,8 +80,18 @@ export const posts = [
     body: [
       {
         type: "p",
-        text: "Naga Queen is live on the Bet4.win RGS and available to every operator on the integration. It is the first reel slot in the originals catalogue.",
+        text: "Naga Queen is live on the Bet4.win RGS and available to every operator on the integration. It is our first reel slot.",
       },
+      { type: "h2", text: "A first for the catalogue" },
+      {
+        type: "p",
+        text: "Until now every Bet4.win original has been built around a single mechanic: crash, mines, dice, cards, roulette. Naga Queen is the first one built on reels, and it brings the studio's approach with it: a game designed for the phone first, a character who reacts to every spin, and a feature you can read at a glance.",
+      },
+      {
+        type: "p",
+        text: "It ships on the same connection, in the same white-label branding, as the rest of the catalogue. An operator already on Bet4.win adds a slot to the lobby without adding an integration.",
+      },
+      { type: "h2", text: "How it plays" },
       {
         type: "p",
         text: "Five reels, three rows, twenty-five fixed lines. The Wild Coil stands in for every symbol but the Egg, and three Eggs anywhere hatch five free spins.",
@@ -92,7 +102,7 @@ export const posts = [
       },
       {
         type: "pull",
-        text: "She climbs one rung every free spin, from ×1 to ×300.",
+        text: "Our first slot, on the connection you already have.",
       },
       {
         type: "p",
@@ -110,7 +120,7 @@ export const posts = [
       { type: "h2", text: "Availability" },
       {
         type: "p",
-        text: "Naga Queen ships on the same connection as the rest of the catalogue, in full white-label branding, and is demo-playable before it goes anywhere near a live lobby. Territory availability is set at the operator level, against their own licences.",
+        text: "Naga Queen is demo-playable before it goes anywhere near a live lobby. Territory availability is set at the operator level, against their own licences.",
       },
     ],
   },

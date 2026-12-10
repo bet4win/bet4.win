@@ -74,7 +74,7 @@ export const roadmap = [
     delivered: true,
     // Condensed from the game's own rules copy (coils-of-the-naga/public/locales/en/game.json).
     teaser:
-      "A serpent-queen reel slot: 5 reels, 25 lines. Three Eggs hatch free spins, and every free spin she climbs her ladder, from ×1 to ×300.",
+      "Our first reel slot: a serpent queen on 5 reels, 25 lines. Three Eggs hatch free spins, and every free spin she climbs her ladder, from ×1 to ×300.",
   },
   {
     id: "critter-gate",
