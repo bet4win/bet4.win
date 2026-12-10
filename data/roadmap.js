@@ -81,8 +81,8 @@ export const roadmap = [
     title: "Critter Gate",
     // One summon, one outcome, settled at once: catalogued with the instant games.
     category: "Instant",
-    // On the "a new original every month" cadence: UNCONFIRMED.
-    ships: "2027-01",
+    // December: set by the product owner, 2026-12-10.
+    ships: "2026-12",
     // Condensed from the game's own rules copy (critter-gate/public/locales/en/game.json).
     teaser:
       "A witch's apprentice summons critters onto three rings of a portal. Every one seated adds to what the circle holds; a full ring summoned again pays out. Collect whenever you like.",
