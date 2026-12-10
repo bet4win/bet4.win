@@ -67,6 +67,54 @@
 // that matters more than the cadence does, the dates are the only thing to edit.
 export const posts = [
   {
+    slug: "naga-queen-release",
+    kicker: "Release",
+    date: "2026-12-10",
+    title: "Naga Queen is live: our first reel slot",
+    dek: "Five reels, twenty-five lines and a serpent queen who climbs her ladder every free spin, from ×1 to ×300.",
+    image: {
+      kind: "release",
+      art: "naga-queen",
+      alt: "Naga Queen lobby tile: the serpent queen's head and shoulders, a pearl cobra crown, an emerald hood and a gold collar",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Naga Queen is live on the Bet4.win RGS and available to every operator on the integration. It is the first reel slot in the originals catalogue.",
+      },
+      {
+        type: "p",
+        text: "Five reels, three rows, twenty-five fixed lines. The Wild Coil stands in for every symbol but the Egg, and three Eggs anywhere hatch five free spins.",
+      },
+      {
+        type: "p",
+        text: "Every free spin, the Naga queen climbs one rung of her ladder, and each spin's wins take her multiplier, from ×1 at the foot to ×300 at the top. Two Eggs in one free spin and she sheds her skin: two more spins and two more rungs, up to fifteen spins in all.",
+      },
+      {
+        type: "pull",
+        text: "She climbs one rung every free spin, from ×1 to ×300.",
+      },
+      {
+        type: "p",
+        text: "Where an operator's market allows it, the shop sells the free spins outright, or better odds of them on every spin: Serpent's Favour, and Queen's Wrath for the best odds.",
+      },
+      { type: "h2", text: "The figures" },
+      {
+        type: "ul",
+        items: [
+          "RTP 96%.",
+          "5 reels, 3 rows, 25 fixed lines.",
+          "Up to 10,000× the total bet on a round. Operators can enforce a lower per-bet cap.",
+        ],
+      },
+      { type: "h2", text: "Availability" },
+      {
+        type: "p",
+        text: "Naga Queen ships on the same connection as the rest of the catalogue, in full white-label branding, and is demo-playable before it goes anywhere near a live lobby. Territory availability is set at the operator level, against their own licences.",
+      },
+    ],
+  },
+  {
     slug: "revolver-gaming-integration",
     // Kicker doubles as the category filter on /news. Keep the set small.
     kicker: "Integration",

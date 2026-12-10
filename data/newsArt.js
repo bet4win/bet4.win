@@ -21,6 +21,7 @@ export const newsArt = {
   "keno-release": "keno-release.3ead3542.jpg",
   "limbo-release": "limbo-release.f4c5152d.jpg",
   "mines-release": "mines-release.1f83d131.jpg",
+  "naga-queen-release": "naga-queen-release.4e5333c2.jpg",
   "neon-coast-release": "neon-coast-release.33e0f7d1.jpg",
   "peakplay-launch": "peakplay-launch.24d6ff5a.jpg",
   "plinko-release": "plinko-release.80ffb1f6.jpg",
