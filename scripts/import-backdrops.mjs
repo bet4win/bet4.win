@@ -50,6 +50,7 @@ const SLUGS = {
   "sunset-riders": "sunset-riders",
   "neon-coast": "neon-coast",
   "santas-ride": "santas-ride",
+  "naga-queen": "naga-queen",
 };
 
 mkdirSync(OUT, { recursive: true });

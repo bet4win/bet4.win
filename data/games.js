@@ -32,6 +32,7 @@ import scratchFiles from "@/public/assets/img/icons/thumbnails3/scratch-files.jp
 import sunsetRiders from "@/public/assets/img/icons/thumbnails3/sunset-riders.jpg";
 import neonCoast from "@/public/assets/img/icons/thumbnails3/neon-coast.jpg";
 import santasRide from "@/public/assets/img/icons/thumbnails3/santas-ride.jpg";
+import nagaQueen from "@/public/assets/img/icons/thumbnails3/naga-queen.jpg";
 // Wide key art per game: `<slug>.jpg` (680x440) for the homepage spotlight,
 // `<slug>-wide.jpg` (1400x430) for the banner on /games/<slug>.
 import crashBanner from "@/public/assets/img/banners/crash.jpg";
@@ -84,6 +85,8 @@ import neonCoastBanner from "@/public/assets/img/banners/neon-coast.jpg";
 import neonCoastWide from "@/public/assets/img/banners/neon-coast-wide.jpg";
 import santasRideBanner from "@/public/assets/img/banners/santas-ride.jpg";
 import santasRideWide from "@/public/assets/img/banners/santas-ride-wide.jpg";
+import nagaQueenBanner from "@/public/assets/img/banners/naga-queen.jpg";
+import nagaQueenWide from "@/public/assets/img/banners/naga-queen-wide.jpg";
 // Each game ships a pre-blurred 16:9 scene from its own marketing pack
 // (marketing/<game>/backgrounds/<game>_bg-main-blur.png). It is the room the
 // game is actually played in, out of focus — which is what the homepage
@@ -115,6 +118,7 @@ import scratchFilesBackdrop from "@/public/assets/img/backdrops/scratch-files.jp
 import sunsetRidersBackdrop from "@/public/assets/img/backdrops/sunset-riders.jpg";
 import neonCoastBackdrop from "@/public/assets/img/backdrops/neon-coast.jpg";
 import santasRideBackdrop from "@/public/assets/img/backdrops/santas-ride.jpg";
+import nagaQueenBackdrop from "@/public/assets/img/backdrops/naga-queen.jpg";
 
 // A demo opens the game client straight from the CDN. With token=DEMO on a
 // deployed host the client is its own backend (../ui/lib/demo-backend): no
@@ -127,6 +131,19 @@ import santasRideBackdrop from "@/public/assets/img/backdrops/santas-ride.jpg";
 const CDN = "https://b4wcdn.com/dev";
 const demo = (client, season) =>
   `${CDN}/${client}/index.html?token=DEMO${season ? `&season=${season}` : ""}`;
+
+// A reel slot's demo plays on the dev RGS rather than in the browser: the
+// in-browser demo backend deals live outcomes and has no slot maths, so a game
+// that ships no demo engine sends DEMO to the RGS, which mints a fresh
+// free-play session on every launch (ui `localBackend.ts`). The client needs to
+// be told which RGS, operator and site that session belongs to.
+const RGS_DEMO = new URLSearchParams({
+  operator: "5e41c28de3724d1290bbafbf6ee31cee",
+  site: "bet4.win",
+  freeplay: "true",
+  rgs_url: "https://remote-gaming-dev.systems.bet4.win/api",
+}).toString();
+const rgsDemo = (client) => `${demo(client)}&${RGS_DEMO}`;
 
 // Per-game card figures. All three are game-specific — there is no catalogue-wide
 // default, so a game that omits a field simply doesn't show it on its card.
@@ -158,6 +175,27 @@ const demo = (client, season) =>
 // post in data/news.js. Nothing is pinned; a new title goes on top. (The
 // homepage spotlight is the `featured` block, wherever it sits.)
 export const games = [
+  {
+    id: "30",
+    // The first reel slot in the catalogue: 5 reels, 3 rows, 25 fixed lines, on
+    // its own RGS game. App `coils-of-the-naga`; marketed as Naga Queen.
+    category: "Slots",
+    title: "Naga Queen",
+    slug: "naga-queen",
+    banner: nagaQueenBanner,
+    bannerWide: nagaQueenWide,
+    backdrop: nagaQueenBackdrop,
+    // The game spec's figures (../ui/apps/coils-of-the-naga/game.spec.yaml):
+    // RTP 96, and the engine's round cap of 10,000x the total bet
+    // (slotcoilsofthenaga CAP_X_TOTAL_BET). The game states no volatility, so
+    // the card shows none.
+    rtp: "96%",
+    maxMultiplier: 10000,
+    image: nagaQueen,
+    status: "active",
+    url: rgsDemo("coils-of-the-naga"),
+    rgsGameId: "974afe3f30ec44b0989877cb9a467d8c",
+  },
   {
     id: "29",
     // Multiplayer crash on a snowy mountain road on Christmas Eve, on its own RGS

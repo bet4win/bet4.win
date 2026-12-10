@@ -27,7 +27,11 @@ export async function generateMetadata({ params }) {
   if (!game) return {};
 
   const title = `${game.title} — provably-fair original`;
-  const description = `${game.title} from Bet4.win: ${game.rtp} RTP, ${game.volatility.toLowerCase()} volatility${
+  // A figure the game does not state is left out, as the cards leave it out
+  // (Naga Queen states no volatility).
+  const description = `${game.title} from Bet4.win: ${game.rtp} RTP${
+    game.volatility ? `, ${game.volatility.toLowerCase()} volatility` : ""
+  }${
     game.maxMultiplier ? `, up to ${Math.round(game.maxMultiplier).toLocaleString("en-US")}x` : ""
   }. Play the demo and verify a round yourself.`;
   const image = `/og/${slugFor(game)}.jpg`;

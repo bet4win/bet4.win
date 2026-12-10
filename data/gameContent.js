@@ -98,6 +98,17 @@ export const gameContent = {
       "Multipliers are shown rounded down to two decimal places, and winnings are rounded down to the smallest currency unit (e.g., one cent).",
     ],
   },
+  // A reel slot keeps its rules in the slot shell's own sheet, not in a
+  // description_html: its copy is the locale's `description`, and the ladder
+  // step of its how-to-play (how_to_play.ladder.body, with the values the game
+  // passes it: x1 to x300), which says what the climb multiplies.
+  "naga-queen": {
+    source: "coils-of-the-naga/public/locales/en/game.json",
+    paragraphs: [
+      "5 reels, 3 rows, 25 fixed lines. Land 3 Eggs to hatch 5 free spins. Every free spin, the Naga queen climbs one rung of her ladder, from ×1 to ×300. Land 2 Eggs in one free spin for 2 more, up to 15.",
+      "She climbs one rung every free spin. Each spin's wins take her multiplier, from ×1 to ×300.",
+    ],
+  },
   "santas-ride": {
     source: "santas-ride/public/locales/en/game.json",
     paragraphs: [
