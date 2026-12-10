@@ -61,9 +61,8 @@ const SLUGS = {
   "santas-ride": "santas-ride",
   // App `coils-of-the-naga`; its marketing folder is named for the game.
   "naga-queen": "naga-queen",
-  // Roadmap: announced, not yet live. A scene pack (whole painted scenes, no cut-out
-  // hero): its key visual is the approved 1:1 scene, shown framed, and its room is
-  // the 21:9 scene blurred (SCENE_FROM_BLUR), so the cast in it reads as bokeh.
+  // Roadmap: announced, not yet live. The apprentice and her critters keyed off green,
+  // standing in the empty tower room (generated for the site, 2026-12-10).
   "critter-gate": "critter-gate",
 };
 
@@ -116,7 +115,7 @@ const DESPILL_GREEN = new Set(["sunset-peak"]);
 // Packs whose "clear" background has the hero painted into it, so standing the
 // cut-out in front of it shows the subject twice. These use the blurred
 // background as their room instead.
-const SCENE_FROM_BLUR = new Set(["punch-halloween", "critter-gate"]);
+const SCENE_FROM_BLUR = new Set(["punch-halloween"]);
 
 // A room is drawn edge to edge, so it needs ~2880px on a Retina laptop and
 // 2560px on a 2K desktop. The packs' rooms are 1920px banner sources; a pack's

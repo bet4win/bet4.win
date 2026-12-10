@@ -121,7 +121,7 @@ export const gameArt = {
   },
   "coin": { art: coinArt, wordmark: coinWordmark, scene: coinScene, letter: 0.96 },
   "crash": { art: crashArt, wordmark: crashWordmark, scene: crashScene, letter: 0.846 },
-  "critter-gate": { art: critterGateArt, wordmark: critterGateWordmark, scene: critterGateScene, letter: 0.783, framed: true },
+  "critter-gate": { art: critterGateArt, wordmark: critterGateWordmark, scene: critterGateScene, letter: 0.783 },
   "diamond-mine": { art: diamondMineArt, wordmark: diamondMineWordmark, scene: diamondMineScene, letter: 0.906 },
   "diamonds": { art: diamondsArt, wordmark: diamondsWordmark, scene: diamondsScene, letter: 0.824 },
   "dice": { art: diceArt, wordmark: diceWordmark, scene: diceScene, letter: 0.965 },
