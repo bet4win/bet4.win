@@ -27,6 +27,9 @@ import coinScene from "@/public/assets/img/art/coin/scene.webp";
 import crashArt from "@/public/assets/img/art/crash/art.webp";
 import crashWordmark from "@/public/assets/img/art/crash/wordmark.webp";
 import crashScene from "@/public/assets/img/art/crash/scene.webp";
+import critterGateArt from "@/public/assets/img/art/critter-gate/art.webp";
+import critterGateWordmark from "@/public/assets/img/art/critter-gate/wordmark.webp";
+import critterGateScene from "@/public/assets/img/art/critter-gate/scene.webp";
 import diamondMineArt from "@/public/assets/img/art/diamond-mine/art.webp";
 import diamondMineWordmark from "@/public/assets/img/art/diamond-mine/wordmark.webp";
 import diamondMineScene from "@/public/assets/img/art/diamond-mine/scene.webp";
@@ -118,6 +121,7 @@ export const gameArt = {
   },
   "coin": { art: coinArt, wordmark: coinWordmark, scene: coinScene, letter: 0.96 },
   "crash": { art: crashArt, wordmark: crashWordmark, scene: crashScene, letter: 0.846 },
+  "critter-gate": { art: critterGateArt, wordmark: critterGateWordmark, scene: critterGateScene, letter: 0.783, framed: true },
   "diamond-mine": { art: diamondMineArt, wordmark: diamondMineWordmark, scene: diamondMineScene, letter: 0.906 },
   "diamonds": { art: diamondsArt, wordmark: diamondsWordmark, scene: diamondsScene, letter: 0.824 },
   "dice": { art: diceArt, wordmark: diceWordmark, scene: diceScene, letter: 0.965 },

@@ -11,7 +11,8 @@
 // it. A roadmap that only ever shows unkept promises is a wish list — the nodes an operator can
 // check against the catalogue above are the whole reason to believe the rest of it. Delivered
 // titles rotate off once newer ones have proved the cadence (Chicken, September, did on
-// 2026-10-15; Diamond Mine and Keno Party, October, on 2026-11-29).
+// 2026-10-15; Diamond Mine and Keno Party, October, on 2026-11-29; Sunset Peak and Scratch
+// Files, November, on 2026-12-10). The rail keeps the newest DELIVERED_SHOWN (four).
 //
 // A delivered title is deliberately never the "next" one: `upcomingReleases` skips it when it
 // picks `nextId`, so the accent stays on what is actually still coming. Its live catalogue entry
@@ -29,17 +30,6 @@
 // it, and works out which title is next.
 export const roadmap = [
   {
-    id: "sunset-peak",
-    title: "Sunset Peak",
-    // A step game, catalogued beside Chicken and Dragon.
-    category: "Minefield",
-    ships: "2026-11",
-    delivered: true,
-    // Condensed from the game's own rules copy (sunset-peak/public/locales/en/game.json).
-    teaser:
-      "An ibex climbs to the summit one leap at a time. Every ledge it lands on raises the multiplier; the one that crumbles ends the climb.",
-  },
-  {
     id: "neon-coast",
     title: "Neon Coast",
     category: "Crash",
@@ -49,18 +39,6 @@ export const roadmap = [
     // Condensed from the game's own rules copy (neon-coast/public/locales/en/game.json).
     teaser:
       "Multiplayer crash on a Miami beachfront at midnight. The multiplier climbs with the supercar's speed — cash out before it pulls away down the coast.",
-  },
-  {
-    id: "scratch-files",
-    title: "Scratch Files",
-    category: "Instant",
-    // November, alongside Sunset Peak: set by the product owner, 2026-11-14.
-    ships: "2026-11",
-    // Delivered: the product owner, 2026-11-29.
-    delivered: true,
-    // Condensed from the game's own rules copy (scratch/public/locales/en/game.json).
-    teaser:
-      "An alien-conspiracy scratch card. Scratch the foil off nine cells; three of the same symbol win its multiplier, up to 5,000×.",
   },
   {
     id: "sunset-riders",
@@ -92,11 +70,30 @@ export const roadmap = [
     category: "Slots",
     // December: confirmed by the product owner, 2026-11-29.
     ships: "2026-12",
+    // Delivered: released 2026-12-10 (its release post).
+    delivered: true,
     // Condensed from the game's own rules copy (coils-of-the-naga/public/locales/en/game.json).
     teaser:
       "A serpent-queen reel slot: 5 reels, 25 lines. Three Eggs hatch free spins, and every free spin she climbs her ladder, from ×1 to ×300.",
   },
+  {
+    id: "critter-gate",
+    title: "Critter Gate",
+    // One summon, one outcome, settled at once: catalogued with the instant games.
+    category: "Instant",
+    // On the "a new original every month" cadence: UNCONFIRMED.
+    ships: "2027-01",
+    // Condensed from the game's own rules copy (critter-gate/public/locales/en/game.json).
+    teaser:
+      "A witch's apprentice summons critters onto three rings of a portal. Every one seated adds to what the circle holds; a full ring summoned again pays out. Collect whenever you like.",
+  },
 ];
+
+// How many delivered titles the rail keeps: the newest few prove the cadence,
+// and the rest rotate off (product owner, 2026-12-10: "only keep last 4
+// releases"). Newest is the later `ships` month, then the later entry in the
+// list above.
+export const DELIVERED_SHOWN = 4;
 
 const MONTHS = [
   "Jan",
@@ -126,7 +123,14 @@ export function shipLabel(ships) {
 // caller can pass a fixed date in a test; in the app it is the render time.
 export function upcomingReleases(now = new Date()) {
   const current = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
-  const sorted = [...roadmap].sort((a, b) => a.ships.localeCompare(b.ships));
+  const delivered = roadmap
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => r.delivered)
+    .sort((a, b) => b.r.ships.localeCompare(a.r.ships) || b.i - a.i)
+    .slice(0, DELIVERED_SHOWN)
+    .map(({ r }) => r);
+  const shown = roadmap.filter((r) => !r.delivered || delivered.includes(r));
+  const sorted = [...shown].sort((a, b) => a.ships.localeCompare(b.ships));
   // The first title whose window has not already passed. Everything before it
   // stays on the rail — a roadmap that silently drops last month's release
   // looks like it was never promised.

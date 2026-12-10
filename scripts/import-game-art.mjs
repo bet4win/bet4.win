@@ -59,9 +59,12 @@ const SLUGS = {
   "sunset-riders": "sunset-riders",
   "neon-coast": "neon-coast",
   "santas-ride": "santas-ride",
-  // Roadmap: announced, not yet live. App `coils-of-the-naga`; its marketing folder is named
-  // for the game.
+  // App `coils-of-the-naga`; its marketing folder is named for the game.
   "naga-queen": "naga-queen",
+  // Roadmap: announced, not yet live. A scene pack (whole painted scenes, no cut-out
+  // hero): its key visual is the approved 1:1 scene, shown framed, and its room is
+  // the 21:9 scene blurred (SCENE_FROM_BLUR), so the cast in it reads as bokeh.
+  "critter-gate": "critter-gate",
 };
 
 const HERO = new Set(["chicken", "dragon", "roulette", "american-roulette"]);
@@ -113,7 +116,7 @@ const DESPILL_GREEN = new Set(["sunset-peak"]);
 // Packs whose "clear" background has the hero painted into it, so standing the
 // cut-out in front of it shows the subject twice. These use the blurred
 // background as their room instead.
-const SCENE_FROM_BLUR = new Set(["punch-halloween"]);
+const SCENE_FROM_BLUR = new Set(["punch-halloween", "critter-gate"]);
 
 // A room is drawn edge to edge, so it needs ~2880px on a Retina laptop and
 // 2560px on a 2K desktop. The packs' rooms are 1920px banner sources; a pack's
@@ -265,7 +268,8 @@ async function importSet(dir, outDir, { hero = false } = {}) {
   const facts = {};
   for (const [kind, src] of Object.entries(sources)) {
     if (!existsSync(src)) {
-      if (kind === "blur") continue;
+      // A room drawn from the blur never reads the clear scene.
+      if (kind === "blur" || (kind === "scene" && fromBlur)) continue;
       console.warn(`  MISSING  ${dir} ${kind} -> ${src}`);
       missing += 1;
       continue;
